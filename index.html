@@ -7,7 +7,7 @@
 <meta name="description" content="heartfix HF-01 — ремкомплект для разбитого сердца: 26 деталей на 26 дней.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202611281457">
+<link rel="stylesheet" href="css/style.css?v=202611291621">
 </head>
 <body>
 <div id="hf-loader" class="ld" role="status" aria-label="Загружаем heartfix">
@@ -20,10 +20,10 @@
 <div class="ld-msg ld-last" style="--d:6.3s"><span class="ld-who">он · 02:14 · прочитано</span>Я&nbsp;тебя никогда не&nbsp;любил.</div>
 </div>
 <div class="ld-heart">
-<img class="ld-ghost" src="img/heart-whole.webp?v=202611281457" alt="" width="320" height="411">
+<img class="ld-ghost" src="img/heart-whole.webp?v=202611291621" alt="" width="320" height="411">
 <div class="ld-fill">
-<img class="ld-hl" src="img/heart-whole.webp?v=202611281457" alt="" width="320" height="411">
-<img class="ld-hr" src="img/heart-whole.webp?v=202611281457" alt="" width="320" height="411">
+<img class="ld-hl" src="img/heart-whole.webp?v=202611291621" alt="" width="320" height="411">
+<img class="ld-hr" src="img/heart-whole.webp?v=202611291621" alt="" width="320" height="411">
 </div>
 <svg class="ld-crack" viewBox="0 0 320 411" aria-hidden="true"><polyline pathLength="1" points="166,0 166,138 149,179 176,215 152,256 182,296 162,341 186,411" fill="none" stroke="#121212" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
 <span class="ld-sh ld-sh1"></span><span class="ld-sh ld-sh2"></span><span class="ld-sh ld-sh3"></span>
@@ -180,7 +180,7 @@ function hfCrack(ctx){
 <div class="c1-diag" aria-live="polite">
 <div class="c1-bar"><span>heartfix.exe — твой набор</span><span class="c1-win" aria-hidden="true"><i></i><i></i></span></div>
 <template data-if="c1None"><div class="c1-empty">
-<img class="c1-ghost" src="img/heart-whole.webp?v=202611281457" alt="" width="150" height="193">
+<img class="c1-ghost" src="img/heart-whole.webp?v=202611291621" alt="" width="150" height="193">
 <p class="c1-e1">Здесь появится твой набор</p>
 <p class="c1-e2">← выбери карточку слева</p>
 </div></template>
@@ -269,7 +269,7 @@ function hfCrack(ctx){
 <p class="c4-sub"><span data-text="m4.mod"></span> · <span data-text="m4.sit"></span></p>
 <p class="c4-hint" aria-hidden="true">листай — покажем каждую деталь ↓</p>
 </div>
-<div class="c4-tag t1"><b>разъём для модуля</b>на спине сердца</div><div class="c4-tag t2"><b>картридж модуля</b>10 ячеек · №17–26</div>
+<div class="c4-tag t1"><b>разъём для модуля</b>на спине сердца</div><div class="c4-tag t2"><b>картридж модуля</b>10 ячеек · №17–26</div><div class="c4-tag t3"><b>модуль <span data-text="m4.mod"></span></b><span class="c4-live"><i></i>подключён · работает</span></div>
 <div class="c4-card" aria-live="polite">
 <div class="c4p-k">деталь №17 · 1 из 10</div>
 <div class="c4p-n"></div>
@@ -277,7 +277,7 @@ function hfCrack(ctx){
 <button type="button" class="c4-more">рассмотреть ближе <span aria-hidden="true">↗</span></button>
 </div>
 <div class="c4-fin">
-<div class="c4-kick">модуль собран</div>
+<div class="c4-kick"><span class="c4-live"><i></i>модуль подключён и работает</span></div>
 <div class="c4f-h"><span data-text="m4.mod"></span></div>
 <p class="c4f-t">10 деталей собраны в&nbsp;картридж, картридж — в&nbsp;разъёме на&nbsp;спине сердца. По&nbsp;одной детали в&nbsp;день, с&nbsp;17-го по&nbsp;26-й. Финальная — <b><span data-text="m4.fin"></span></b>.</p><p class="c4f-pr"><b><span data-text="m4.price"></span></b>если потеряешь картридж — новый модуль со&nbsp;всеми 10&nbsp;деталями</p>
 <p class="c4f-two">Случилось сразу несколько вещей? Можно взять два модуля — база остаётся одна.</p>
@@ -291,12 +291,67 @@ function hfCrack(ctx){
 </div>
 </div>
 </section>
+<section id="ch-05" data-bt-style="[[c5Section]]" data-ph="intro">
+<div data-bt-style="[[c5Sticky]]">
+<canvas id="hf3d5" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div class="c5-intro">
+<div class="c5-kick">глава 05 · сборка</div>
+<h2 class="c5-h">26 дней на&nbsp;полке</h2>
+<p class="c5-lead">Сердце стоит на&nbsp;полке и&nbsp;чинится по&nbsp;одной детали в&nbsp;день. Быстрее нельзя: винт «время» не&nbsp;ускоряется. Листай — и&nbsp;дни пойдут.</p>
+<p class="c5-hint" aria-hidden="true">листай ↓</p>
+</div>
+<div class="c5-day" aria-live="polite">
+<div class="c5-dl">день</div>
+<div class="c5-dr"><span class="c5-dn">00</span><span class="c5-of">/ 26</span></div>
+<div class="c5-pn">ещё ничего не стоит</div>
+<div class="c5-hp"><span>сердце</span><b><i></i></b><span class="c5-hpv">0%</span></div>
+<div class="c5-stage">база · детали 01–16</div>
+</div>
+<div class="c5-feed" aria-label="Заметки по дням"></div>
+<div class="c5-end">
+<div class="c5-kick">день 26 · сборка окончена</div>
+<div class="c5-eh">Сердце снова целое</div>
+<p>26 деталей, 26 дней, пара плохих вечеров — и&nbsp;это нормально. Ремонт не&nbsp;ломается от&nbsp;откатов.</p>
+<a href="#ch-01" class="sk" style="font-size:15px;padding:11px 16px 11px 12px;gap:10px"><svg class="bg" aria-hidden="true"><rect class="shd" x="6" y="7" width="100%" height="100%" fill="url(#hatchB)"/><rect x="0" y="0" width="100%" height="100%" fill="#A9C7F1" stroke="#121212" stroke-width="2.2" filter="url(#wobB)"/><rect x="-2" y="2" width="100%" height="100%" fill="none" stroke="#121212" stroke-width="1" opacity=".45" filter="url(#wobC)"/></svg><span>Начать свою сборку</span><svg class="ar" viewBox="0 0 26 14" width="22" height="12" aria-hidden="true"><path d="M1 7 C8 6 15 8 23 7 M17 2 L24 7 L17 12" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<div class="c5-bar"><span class="c5-bl">календарь</span><div class="c5-ticks" role="group" aria-label="Дни сборки"></div></div>
+</div>
+</section>
+<section id="ch-06" data-bt-style="[[c6Section]]" data-ph="intro">
+<div data-bt-style="[[c6Sticky]]">
+<canvas id="hf3d6" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div class="c6-side">
+<div class="c6-kick">глава 06 · правила</div>
+<h2 class="c6-h">Правила эксплуатации</h2>
+<p class="c6-lead">Сердце — изделие хрупкое. Прочитай до&nbsp;сборки: листай, и&nbsp;наклейки с&nbsp;правилами сами переедут на&nbsp;корпус.</p>
+<ol class="c6-list" aria-label="Правила"></ol>
+</div>
+<div class="c6-card" aria-live="polite">
+<img class="c6-ci" alt="" width="96" height="96">
+<div class="c6-cn">правило 01 / 08</div>
+<div class="c6-ct"></div>
+<p class="c6-cd"></p>
+<div class="c6-cx"></div>
+</div>
+<div class="c6-end">
+<div class="c6-kick">гарантийный талон</div>
+<div class="c6-eh">Все правила на&nbsp;месте</div>
+<dl class="c6-war">
+<div><dt>изделие</dt><dd>сердце, модель HF-01</dd></div>
+<div><dt>срок</dt><dd>пока сердце снова не&nbsp;сможет любить и&nbsp;радоваться</dd></div>
+<div><dt>не покрывает</dt><dd>новые потери — для них есть новый модуль</dd></div>
+<div><dt>подпись</dt><dd class="c6-sign">heartfix</dd></div>
+</dl>
+<div class="c6-stamp" aria-hidden="true"><svg viewBox="0 0 120 120" width="112" height="112"><circle cx="60" cy="60" r="54" fill="none" stroke="#D8473F" stroke-width="4"/><circle cx="60" cy="60" r="44" fill="none" stroke="#D8473F" stroke-width="2"/><path id="c6arc" d="M60 60 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" fill="none"/><text font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#D8473F" letter-spacing="2"><textPath href="#c6arc">HEARTFIX · ГАРАНТИЯ · HF-01 ·</textPath></text><text x="60" y="66" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="20" fill="#D8473F">OK</text></svg></div>
+</div>
+</div>
+</section>
 
 </div>
 </div>
 </div>
-<script src="js/three.min.js?v=202611281457"></script>
-<script src="js/binder.js?v=202611281457"></script>
-<script src="js/main.js?v=202611281457"></script>
+<script src="js/three.min.js?v=202611291621"></script>
+<script src="js/binder.js?v=202611291621"></script>
+<script src="js/main.js?v=202611291621"></script>
 </body>
 </html>
