@@ -830,14 +830,14 @@ class Component extends DCLogic {
           el.classList.toggle('on',show&&age<4);el.classList.toggle('new',show&&age===0);el.style.setProperty('--y',(show?y:-30)+'px');el.style.setProperty('--o',show?String(Math.max(0,1-age*0.28)):'0');if(show&&age<4)y+=el.offsetHeight+14;}}
       sec.querySelectorAll('.c5-ticks button').forEach((b,i)=>{const isD=i<done,isC=started&&i===day-1;if(b.classList.contains('d')!==isD)b.classList.toggle('d',isD);if(b.classList.contains('c')!==isC)b.classList.toggle('c',isC);});};
     /* chapter 06 «Правила»: a test bench. Each rule is a short trial run on the heart; a receipt printer logs the results */
-    const T6R=[{t:'Три детали за вечер',d:'Винт «время» не ускоряется. Встанет одна деталь в день, остальные отскочат.',r:'1 ИЗ 3',ok:1,rule:'одна деталь в день'},
-      {t:'Деталь №03 в одиночку',d:'«Люди в 2 ночи» не встаёт без близкого человека. Позвонить или написать — это и есть установка.',r:'ТОЛЬКО ВДВОЁМ',ok:1,rule:'№03 ставит близкий'},
-      {t:'Слёзы на корпус',d:'Корпус водонепроницаемый. Слёзы — смазка, а не поломка. Сборка от них не останавливается.',r:'ГЕРМЕТИЧНО',ok:1,rule:'плакать можно'},
-      {t:'Плохой день',d:'Прогресс может откатиться, но поставленные детали остаются на месте. Продолжай со следующей.',r:'ДЕТАЛИ НА МЕСТЕ',ok:1,rule:'откат — не поломка'},
-      {t:'Вскрытие «для проверки»',d:'Перечитывать переписки и пересматривать фото, чтобы проверить, болит ли, — значит открывать крышку и пускать пыль.',r:'НЕ ДЕЛАТЬ',ok:0,rule:'не вскрывать'},
-      {t:'Сравнение с чужим сердцем',d:'У каждого своя скорость и свой модуль. Рядом с чужим сердцем своё кажется меньше — но это только кажется.',r:'НЕ ДЕЛАТЬ',ok:0,rule:'не сравнивать'},
-      {t:'Потеря детали',d:'Деталь потерялась — не значит начинать сначала. Любая запасная продаётся отдельно, цены в главе 03.',r:'ЗАМЕНА ЗА 1 ДЕНЬ',ok:1,rule:'есть запасные'},
-      {t:'Гарантия',d:'Действует, пока сердце снова не сможет любить и радоваться. Новую потерю не покрывает: для неё есть новый модуль.',r:'ГОДНО',ok:1,rule:'гарантия'}];
+    const T6R=[{t:'Три детали за вечер',a:'Пробуем вставить три детали за один вечер',d:'Винт «время» не ускоряется. Встанет одна деталь в день, остальные отскочат.',r:'1 ИЗ 3',ok:1,rule:'одна деталь в день'},
+      {t:'Деталь №03 в одиночку',a:'Ставим деталь №03 сами, без близкого человека',d:'«Люди в 2 ночи» не встаёт без близкого человека. Позвонить или написать — это и есть установка.',r:'ТОЛЬКО ВДВОЁМ',ok:1,rule:'№03 ставит близкий'},
+      {t:'Слёзы на корпус',a:'Льём слёзы прямо на корпус',d:'Корпус водонепроницаемый. Слёзы — смазка, а не поломка. Сборка от них не останавливается.',r:'ГЕРМЕТИЧНО',ok:1,rule:'плакать можно'},
+      {t:'Плохой день',a:'Устраиваем плохой день: прогресс откатывается',d:'Прогресс может откатиться, но поставленные детали остаются на месте. Продолжай со следующей.',r:'ДЕТАЛИ НА МЕСТЕ',ok:1,rule:'откат — не поломка'},
+      {t:'Вскрытие «для проверки»',a:'Открываем крышку, чтобы «просто проверить»',d:'Перечитывать переписки и пересматривать фото, чтобы проверить, болит ли, — значит открывать крышку и пускать пыль.',r:'НЕ ДЕЛАТЬ',ok:0,rule:'не вскрывать'},
+      {t:'Сравнение с чужим сердцем',a:'Ставим рядом чужое сердце и сравниваем',d:'У каждого своя скорость и свой модуль. Рядом с чужим сердцем своё кажется меньше — но это только кажется.',r:'НЕ ДЕЛАТЬ',ok:0,rule:'не сравнивать'},
+      {t:'Потеря детали',a:'Роняем деталь прямо со стенда',d:'Деталь потерялась — не значит начинать сначала. Любая запасная продаётся отдельно, цены в главе 03.',r:'ЗАМЕНА ЗА 1 ДЕНЬ',ok:1,rule:'есть запасные'},
+      {t:'Гарантия',a:'Ставим финальную печать качества',d:'Действует, пока сердце снова не сможет любить и радоваться. Новую потерю не покрывает: для неё есть новый модуль.',r:'ГОДНО',ok:1,rule:'гарантия до полного восстановления'}];
     const sc6b=new T.Scene();sc6b.add(new T.AmbientLight(0xffffff,0.55));{const d=new T.DirectionalLight(0xffffff,0.95);d.position.set(3,5,6);sc6b.add(d);const d2=new T.DirectionalLight(0xffffff,0.3);d2.position.set(-4,2,3);sc6b.add(d2);}
     const cam6b=new T.PerspectiveCamera(30,1.6,0.1,60);
     const RIG=new T.Group();sc6b.add(RIG);
@@ -851,23 +851,32 @@ class Component extends DCLogic {
     const DSP=ctex(1024,256,(x,w,h)=>{x.fillStyle='#121212';x.fillRect(0,0,w,h);});let dspKey='';
     const dspDraw=(i,st)=>{const c=DSP.image,x=c.getContext('2d'),w=c.width,h=c.height;x.fillStyle='#121212';x.fillRect(0,0,w,h);x.fillStyle='rgba(169,199,241,.08)';for(let yy=0;yy<h;yy+=6)x.fillRect(0,yy,w,2);
       x.fillStyle='#A9C7F1';x.font='600 34px "IBM Plex Mono", monospace';x.textBaseline='middle';x.fillText(i<0?'СТЕНД ГОТОВ':'ИСПЫТАНИЕ '+(i<9?'0':'')+(i+1)+' / 08',36,52);x.fillStyle='#FBFBF8';x.font='800 64px "Rubik", sans-serif';x.fillText(i<0?'heartfix HF-01':T6R[i].t,36,132);
-      x.font='600 40px "IBM Plex Mono", monospace';x.fillStyle=st==='run'?'#F4D35E':(st==='ok'?'#6FA0F5':(st==='no'?'#FF6B5E':'#8C939C'));x.fillText(st==='run'?'▶ идёт испытание…':(st==='ok'?'✓ '+T6R[i].r:(st==='no'?'✕ '+T6R[i].r:'● ожидание')),36,206);DSP.needsUpdate=true;};
+      x.font='600 40px "IBM Plex Mono", monospace';x.fillStyle=st==='run'?'#F4D35E':(st==='ok'?'#6FA0F5':(st==='no'?'#FBFBF8':'#8C939C'));x.fillText(st==='run'?'▶ идёт испытание…':(st==='ok'?'✓ '+T6R[i].r:(st==='no'?'✕ '+T6R[i].r:'● ожидание')),36,206);DSP.needsUpdate=true;};
     {const g=new T.Group();g.position.set(0,2.15,-0.6);RIG.add(g);box(2.9,0.8,0.1,'#2A2A2E',g);const m=new T.Mesh(new T.PlaneGeometry(2.76,0.68),new T.MeshBasicMaterial({map:DSP}));m.position.z=0.055;g.add(m);box(0.08,1.2,0.08,'#2A2A2E',g,[-1.2,-0.95,-0.02]);box(0.08,1.2,0.08,'#2A2A2E',g,[1.2,-0.95,-0.02]);}
     /* the heart on the bench */
     const hO6=[];heart.traverse(o=>hO6.push(o));const H6=ownMats(heart.clone(true));const hC6=[];H6.traverse(o=>hC6.push(o));const tw6=(o)=>hC6[hO6.indexOf(o)];
     const HG6=tw6(hinge),SK6=sockets.map(o=>({s:tw6(o.s),led:tw6(o.led)}));{const cr=tw6(crack);if(cr)cr.visible=false;stitches.forEach(s=>{const c=tw6(s);if(c)c.scale.setScalar(1);});}
     const HS6=0.36;H6.scale.setScalar(HS6);H6.position.set(0,-0.62,-0.2);H6.rotation.set(0.04,0.18,0.12);RIG.add(H6);
     /* props for the trials */
-    const prop6=(pi,s)=>{const c=ownMats(parts[pi].clone(true));c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.set(1,1,1);const w=new T.Group();w.add(c);const bb=new T.Box3().setFromObject(w);const sz=bb.getSize(V3(0,0,0)),ct=bb.getCenter(V3(0,0,0));c.position.sub(ct);w.scale.setScalar((s||0.62)/Math.max(sz.x,sz.y,sz.z,0.01));w.visible=false;RIG.add(w);return w;};
+    const prop6=(pi,s)=>{const c=ownMats(parts[pi].clone(true));c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.set(1,1,1);const w=new T.Group();w.add(c);const bb=new T.Box3().setFromObject(w);const sz=bb.getSize(V3(0,0,0)),ct=bb.getCenter(V3(0,0,0));c.position.sub(ct);w.scale.setScalar((s||0.72)/Math.max(sz.x,sz.y,sz.z,0.01));w.userData.s0=w.scale.x;w.visible=false;RIG.add(w);return w;};
     const PA=prop6(0),PB=prop6(1),PC=prop6(4),PPH=prop6(2),PCD=prop6(6),PCD2=prop6(6);
     const BUD=new T.Group();RIG.add(BUD);hrt(0.4,0.14,'#A9C7F1',BUD);BUD.visible=false;
-    const DROPS=[];for(let i=0;i<22;i++){const d=new T.Mesh(new T.SphereGeometry(0.045,10,8),new T.MeshBasicMaterial({color:'#2B6BF0'}));d.scale.y=1.5;d.visible=false;RIG.add(d);DROPS.push(d);}
-    const DUST=[];for(let i=0;i<26;i++){const d=new T.Mesh(new T.IcosahedronGeometry(0.03,0),new T.MeshBasicMaterial({color:'#8C939C'}));d.visible=false;RIG.add(d);DUST.push(d);}
+    const DROPS=[];for(let i=0;i<22;i++){const d=new T.Mesh(new T.SphereGeometry(0.07,10,8),new T.MeshBasicMaterial({color:'#2B6BF0'}));d.scale.y=1.5;d.visible=false;RIG.add(d);DROPS.push(d);}
+    const DUST=[];for(let i=0;i<26;i++){const d=new T.Mesh(new T.IcosahedronGeometry(0.06,0),new T.MeshBasicMaterial({color:'#4C4C47'}));d.visible=false;RIG.add(d);DUST.push(d);}
     const H6B=ownMats(heart.clone(true));{const hb=[];H6B.traverse(o=>hb.push(o));const cr=hb[hO6.indexOf(crack)];if(cr)cr.visible=false;}H6B.scale.setScalar(HS6*1.15);H6B.visible=false;RIG.add(H6B);
     const SPARE=new T.Group();RIG.add(SPARE);box(0.5,0.36,0.5,'#2B6BF0',SPARE);box(0.54,0.06,0.54,'#A9C7F1',SPARE,[0,0.2,0]);SPARE.visible=false;
     const STAMP=new T.Group();RIG.add(STAMP);sph(0.14,RD,STAMP,[0,0.42,0]);cyl(0.05,0.3,'#C89B6D',STAMP,[0,0.2,0]);box(0.5,0.12,0.5,'#2A2A2E',STAMP,[0,0,0]);STAMP.visible=false;
-    const OKD=ctex(256,256,(x,w,h)=>{x.clearRect(0,0,w,h);x.strokeStyle='#D8473F';x.lineWidth=14;x.beginPath();x.arc(w/2,h/2,108,0,7);x.stroke();x.lineWidth=5;x.beginPath();x.arc(w/2,h/2,86,0,7);x.stroke();x.fillStyle='#D8473F';x.font='900 84px "Rubik", sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('OK',w/2,h/2+6);});
+    const OKD=ctex(256,256,(x,w,h)=>{x.clearRect(0,0,w,h);x.strokeStyle='#2B6BF0';x.lineWidth=14;x.beginPath();x.arc(w/2,h/2,108,0,7);x.stroke();x.lineWidth=5;x.beginPath();x.arc(w/2,h/2,86,0,7);x.stroke();x.fillStyle='#2B6BF0';x.font='900 84px "Rubik", sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('OK',w/2,h/2+6);});
     const OKM=new T.Mesh(new T.PlaneGeometry(0.7,0.7),new T.MeshBasicMaterial({map:OKD,transparent:true,depthWrite:false}));OKM.rotation.x=-Math.PI/2;OKM.position.set(1.05,-1.545,0.35);OKM.rotation.z=-0.3;RIG.add(OKM);
+    const CLOUD=new T.Group();RIG.add(CLOUD);[[0,0,0.32],[-0.34,-0.06,0.24],[0.34,-0.05,0.26],[0.12,0.16,0.24],[-0.16,0.12,0.2]].forEach(([x,y,r])=>sph(r,'#C7CCD4',CLOUD,[x,y,0],[1,0.85,0.8]));CLOUD.visible=false;
+    const MAG=new T.Group();RIG.add(MAG);mesh(new T.TorusGeometry(0.2,0.04,10,28),'#2A2A2E',MAG,true);{const gl=new T.Mesh(new T.CircleGeometry(0.19,28),new T.MeshBasicMaterial({color:'#A9C7F1',transparent:true,opacity:0.45}));MAG.add(gl);}cyl(0.04,0.38,'#2A2A2E',MAG,[0,-0.4,0]);MAG.visible=false;
+    const v6a=V3(0,0,0),v6b=V3(0,0,0),v6c=V3(0,0,0);const FLY6=-1.27;
+    let sock6=0;const inS6=(o)=>{if(!sock6){const bb=new T.Box3().setFromObject(SK6[0].s);const z=bb.getSize(V3(0,0,0));sock6=Math.max(0.05,Math.min(z.x,z.y)*0.7/0.72);}return o.userData.s0*sock6;};
+    /* a part entering the socket: shrinks to socket size on the last stretch and sinks in */
+    const into6=(o,from,k,h)=>{const e=e6(k);arc6(o,from,sk6,e,h);const sh=cl6((k-0.45)/0.55);o.scale.setScalar(o.userData.s0+(inS6(o)-o.userData.s0)*e6(sh));o.position.z-=0.1*e6(cl6((k-0.85)/0.15));};
+    const arc6=(o,a,b,k,h)=>{o.position.lerpVectors(a,b,k);o.position.y+=h*4*k*(1-k);};
+    /* a part that hits a full socket: kicked back toward the viewer, falls on the bench, one small bounce */
+    const fall6=(o,a,gx,k)=>{if(k<0.75){const u=k/0.75;v6c.set(gx,FLY6,a.z+0.45);arc6(o,a,v6c,u,0.55);}else{const u=(k-0.75)/0.25;o.position.set(gx+u*0.16*Math.sign(gx-a.x||1),FLY6+0.12*4*u*(1-u),a.z+0.45);}};
     const c6cv=document.getElementById('hf3d6');let R6b=null;
     const mkR6b=()=>{if(!c6cv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:c6cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
     this._R6b=R6b;
@@ -885,33 +894,69 @@ class Component extends DCLogic {
       const ph=ti<0?'intro':(p>=S6+L6*8?'end':'test');if(sec.getAttribute('data-ph')!==ph)sec.setAttribute('data-ph',ph);
       /* reset */
       [PA,PB,PC,PPH,PCD,PCD2,BUD,H6B,SPARE,STAMP].forEach(o=>o.visible=false);DROPS.forEach(d=>d.visible=false);DUST.forEach(d=>d.visible=false);
-      let lid=0,hs=1,shake=0,bar=0.7,lamp=st==='run'?(Math.sin(t*10)>0?'#F4D35E':'#5A6170'):(st==='ok'?'#2B6BF0':(st==='no'?'#D8473F':'#5A6170'));
-      OKM.visible=ti===7&&q>0.5||p>=S6+L6*8;OKM.material.opacity=ti===7?cl6((q-0.5)/0.05):1;
+      let lid=0,hs=1,shake=0,bar=0.7,lamp=st==='run'?(Math.sin(t*10)>0?'#F4D35E':'#5A6170'):(st==='ok'?'#2B6BF0':(st==='no'?'#121212':'#5A6170'));
+      OKM.visible=ti===7&&q>0.28||p>=S6+L6*8;OKM.material.opacity=ti===7?cl6((q-0.28)/0.04):1;
       sockW(0,sk6);sk6.z+=0.08;
-      if(ti===0){lid=cl6(q/0.15);const a=e6(cl6((q-0.18)/0.25));PA.visible=true;tA6.set(-2.6,1.2,0.8);PA.position.lerpVectors(tA6,sk6,a);PA.rotation.set(0,a*4,0);if(a>=1)PA.scale.setScalar(PA.scale.x);
-        [[PB,0.25,2.4],[PC,0.3,-0.6]].forEach(([o,d0,sx])=>{o.visible=true;const k=cl6((q-d0)/0.22);tA6.set(sx,1.4,0.8);if(k<1){const e=e6(k);o.position.lerpVectors(tA6,tB6.copy(sk6).add(V3(0,0,0.25)),e);o.rotation.set(e*3,e*2,0);}else{const b=cl6((q-d0-0.22)/0.3);o.position.set(sk6.x+(sx>0?1:-1)*b*1.6,sk6.y+0.25*Math.sin(b*Math.PI)*2-b*b*1.35,sk6.z+0.25+b*0.4);o.rotation.set(3+b*6,2+b*4,b*3);if(o.position.y<-1.45)o.position.y=-1.45;}});
-        shake=q>0.42&&q<0.55?0.04:0;}
-      else if(ti===1){lid=cl6(q/0.12);PPH.visible=true;const a=e6(cl6((q-0.1)/0.2));tA6.set(2.6,1.0,0.8);tB6.copy(sk6).add(V3(0.35,0.1,0.5));PPH.position.lerpVectors(tA6,tB6,a);
-        if(q>0.3&&q<0.45){PPH.position.x+=Math.sin(t*40)*0.03;lamp=Math.sin(t*14)>0?'#D8473F':'#5A6170';}
-        if(q>0.42){BUD.visible=true;const b=e6(cl6((q-0.42)/0.18));tA6.set(-2.6,1.2,0.8);BUD.position.lerpVectors(tA6,tB6.clone().add(V3(-0.35,0,0)),b);BUD.rotation.y=Math.sin(t*3)*0.3;}
-        if(q>0.6){const c=e6(cl6((q-0.6)/0.12));PPH.position.lerpVectors(tB6,sk6,c);BUD.position.lerpVectors(tB6.clone().add(V3(-0.35,0,0)),sk6.clone().add(V3(-0.3,0.05,0.25)),c);}}
-      else if(ti===2){DROPS.forEach((d,i)=>{const k=((q*3+rn6(i))%1);if(q>0.72){d.visible=false;return;}d.visible=q>0.1;d.position.set(-0.9+rn6(i+3)*1.8,1.6-k*3.0,-0.2+rn6(i+7)*0.6);});hs=1+0.01*Math.sin(t*6);}
-      else if(ti===3){bar=q<0.2?0.7:(q<0.38?0.7-0.32*e6((q-0.2)/0.18):(q<0.48?0.38:0.38+0.5*e6(cl6((q-0.48)/0.24))));shake=q>0.2&&q<0.38?0.05:0;lid=0;}
-      else if(ti===4){lid=cl6((q-0.15)/0.12)*(1-cl6((q-0.66)/0.08));DUST.forEach((d,i)=>{const k=cl6((q-0.3-rn6(i)*0.15)/0.3);d.visible=k>0&&q<0.72;const a=rn6(i+2)*6.28+k*5;d.position.set(sk6.x+Math.cos(a)*(1.4-k*1.2),sk6.y+Math.sin(a*1.3)*0.5*(1-k)+0.1,sk6.z+0.6*(1-k));});if(q>0.3&&q<0.72)lamp=Math.sin(t*12)>0?'#D8473F':'#5A6170';}
-      else if(ti===5){H6B.visible=true;const a=e6(cl6((q-0.12)/0.2))*(1-e6(cl6((q-0.62)/0.12)));H6B.position.set(1.55+(1-a)*2.5,-0.6,-0.3);H6B.rotation.set(0.04,-0.4+Math.sin(t*0.8)*0.1,-0.1);hs=1-0.16*e6(cl6((q-0.3)/0.2))*(1-e6(cl6((q-0.62)/0.12)));H6.position.x=-0.35*a;}
-      else if(ti===6){lid=cl6((q-0.05)/0.1)*(1-cl6((q-0.72)/0.06));PCD.visible=q<0.6;const a=cl6((q-0.15)/0.3);PCD.position.set(sk6.x+a*1.3,sk6.y+Math.sin(a*Math.PI)*0.6-a*a*1.9,sk6.z+0.3+a*0.4);if(PCD.position.y<-1.45)PCD.position.y=-1.45;PCD.rotation.set(a*6,a*3,0);
-        SPARE.visible=q>0.38;const b=e6(cl6((q-0.38)/0.12));SPARE.position.set(-1.05,1.6-b*3.05,0.45);PCD2.visible=q>0.52;const c=e6(cl6((q-0.52)/0.18));tA6.set(-1.05,-1.2,0.45);PCD2.position.lerpVectors(tA6,sk6,c);PCD2.position.y+=Math.sin(c*Math.PI)*0.5;}
-      else if(ti===7){STAMP.visible=q<0.75;const a=cl6((q-0.2)/0.3);const dn=a<0.8?a/0.8*0.3:0.3+(a-0.8)/0.2;STAMP.position.set(1.05,1.4-Math.pow(cl6(a/0.9),2)*2.88+(a>0.9?(a-0.9)*4:0),0.35);STAMP.rotation.y=-0.3;hs=1+(q>0.5?0.04*Math.pow(Math.max(0,Math.sin(t*5.2)),8):0);}
+      CLOUD.visible=false;MAG.visible=false;let droop=0;SK6.forEach(s=>{if(s.led)s.led.scale.setScalar(1);});
+      if(ti===0){ /* three parts in one evening: one clicks in, the other two bounce off */
+        lid=cl6(q/0.08)*(1-cl6((q-0.68)/0.04));
+        [PA,PB,PC].forEach((o,i)=>{o.visible=true;const ap=e6(cl6((q-0.01-i*0.025)/0.08));v6a.set(sk6.x-0.85+i*0.85,sk6.y+1.05,sk6.z+0.55);const t0=0.12+i*0.17;const go=cl6((q-t0)/0.1);
+          if(go<=0){o.position.copy(v6a);o.position.y+=Math.sin(t*2+i)*0.03;o.scale.setScalar(o.userData.s0*Math.max(0.001,ap));o.rotation.set(0,t*0.6+i*2,0);}
+          else if(i===0){into6(o,v6a,go,0.15);o.rotation.set(0,(1-e6(go))*3,0);if(go>=1&&lid<0.2)o.visible=false;}
+          else{o.scale.setScalar(o.userData.s0);v6b.copy(sk6);v6b.z+=0.32;if(go<1){arc6(o,v6a,v6b,e6(go),0.1);o.rotation.set(0,(1-go)*2,0);}else{const k=cl6((q-t0-0.1)/0.13);fall6(o,v6b,sk6.x+(i===1?1.05:-1.05),k);o.rotation.set(Math.min(k,0.75)*7,Math.min(k,0.75)*4,0);}}});
+        if((q>0.38&&q<0.42)||(q>0.55&&q<0.59)){shake=0.035;lamp='#F4D35E';}}
+      else if(ti===1){ /* part 03 refuses to go in alone; a close person (blue heart) helps */
+        lid=cl6(q/0.08)*(1-cl6((q-0.68)/0.04));PPH.visible=true;PPH.scale.setScalar(PPH.userData.s0);
+        v6a.set(sk6.x+2.4,sk6.y+0.9,sk6.z+0.6);v6b.copy(sk6);v6b.z+=0.55;v6b.x+=0.15;arc6(PPH,v6a,v6b,e6(cl6((q-0.04)/0.14)),0.2);PPH.rotation.set(0,-0.3*(1-cl6((q-0.04)/0.14)),0);
+        if(q>0.2&&q<0.36){const k=(q-0.2)/0.16;const push=Math.abs(Math.sin(k*Math.PI*2));PPH.position.z=v6b.z-0.24*push;lamp=Math.sin(t*14)>0?'#F4D35E':'#5A6170';if(push>0.85)shake=0.02;}
+        BUD.visible=q>0.36;tA6.copy(v6b);tA6.x-=0.5;v6c.set(sk6.x-2.4,sk6.y+0.8,sk6.z+0.6);arc6(BUD,v6c,tA6,e6(cl6((q-0.36)/0.14)),0.25);BUD.rotation.y=Math.sin(t*3)*0.3;
+        if(q>0.52){const c0=cl6((q-0.52)/0.14),c=e6(c0);into6(PPH,v6b,c0,0.05);PPH.rotation.set(0,0,0);tB6.copy(sk6);tB6.x-=0.42;tB6.z+=0.35;BUD.position.lerpVectors(tA6,tB6,c);if(c0>=1&&lid<0.2)PPH.visible=false;}
+        if(q>0.66){const x=e6(cl6((q-0.66)/0.08));v6c.set(sk6.x-2.6,sk6.y+1.1,sk6.z+0.6);arc6(BUD,tB6,v6c,x,0.2);BUD.visible=x<1;}}
+      else if(ti===2){ /* tears run down the case and drip off; nothing stops */
+        DROPS.forEach((d,i)=>{d.material.color.set('#2B6BF0');d.scale.set(1,1.6,1);const lane=rn6(i)*2-1;const k=((q*2.2+rn6(i+5))%1);let y=1.35-k*2.9,x=H6.position.x+lane*0.42;if(y<-0.2)x+=Math.sign(lane||1)*(-0.2-y)*0.55;d.position.set(x,y,0.35+rn6(i+7)*0.15);d.visible=q>0.06&&q<0.68&&y>-1.5;});hs=1+0.012*Math.sin(t*6);}
+      else if(ti===3){ /* a grey cloud: progress rolls back, the installed parts stay lit */
+        const ci=e6(cl6((q-0.04)/0.12)),co=e6(cl6((q-0.5)/0.12));CLOUD.visible=q>0.04&&q<0.64;CLOUD.position.set(-2.8*(1-ci)+2.9*co,0.72+Math.sin(t*1.5)*0.03,0.15);
+        DROPS.forEach((d,i)=>{d.material.color.set('#8C939C');d.scale.set(0.6,1.4,0.6);const k=((q*3.5+rn6(i))%1);d.position.set(CLOUD.position.x-0.45+rn6(i+3)*0.9,0.55-k*2.0,0.1+rn6(i+7)*0.3);d.visible=ci>=1&&co<0.3&&q>0.16;});
+        bar=q<0.18?0.7:(q<0.36?0.7-0.35*e6((q-0.18)/0.18):(q<0.52?0.35:0.35+0.5*e6(cl6((q-0.52)/0.16))));droop=0.22*e6(cl6((q-0.18)/0.12))*(1-e6(cl6((q-0.5)/0.1)));
+        if(q>0.3&&q<0.5)SK6.forEach((s,i)=>{if(s.led&&i<10)s.led.scale.setScalar(1+0.5*Math.max(0,Math.sin(t*8)));});}
+      else if(ti===4){ /* opening the lid "to check": dust gets inside */
+        const mi=e6(cl6((q-0.04)/0.14)),mo=e6(cl6((q-0.6)/0.1));MAG.visible=q<0.7;MAG.position.set(sk6.x+0.85+(1-mi)*2.2+mo*2.2,sk6.y+0.4,sk6.z+0.75);MAG.rotation.set(0,-0.35,0.45);
+        lid=cl6((q-0.18)/0.08)*(1-cl6((q-0.62)/0.06));
+        DUST.forEach((d,i)=>{const k=cl6((q-0.28-rn6(i)*0.14)/0.2);d.visible=k>0&&k<1;const r=(1-k)*1.7,an=rn6(i+2)*6.28+k*4;d.position.set(sk6.x+Math.cos(an)*r,sk6.y+Math.sin(an)*r*0.55+0.1*(1-k),sk6.z+0.2+(1-k)*0.6);d.rotation.set(t*3+i,t*2,0);});
+        if(q>0.28&&q<0.62){lamp=Math.sin(t*12)>0?'#F4D35E':'#5A6170';shake=0.008;}}
+      else if(ti===5){ /* someone else's bigger heart: ours only looks smaller */
+        H6B.visible=true;const a=e6(cl6((q-0.08)/0.17))*(1-e6(cl6((q-0.56)/0.12)));H6B.position.set(1.55+(1-a)*2.6,-0.6,-0.3);H6B.rotation.set(0.04,-0.4+Math.sin(t*0.8)*0.1,-0.1);
+        hs=1-0.18*e6(cl6((q-0.28)/0.14))*(1-e6(cl6((q-0.56)/0.12)));H6.position.x=-0.35*a;}
+      else if(ti===6){ /* a part falls out and rolls away; a spare box drops in; the new part goes in */
+        lid=cl6((q-0.04)/0.06)*(1-cl6((q-0.66)/0.06));PCD.visible=q>0.05&&q<0.38;PCD.scale.setScalar(PCD.userData.s0);
+        if(q<0.12){PCD.position.copy(sk6);PCD.position.z-=0.1;PCD.rotation.set(0,0,0);PCD.scale.setScalar(inS6(PCD));}
+        else if(q<0.22){const k0=(q-0.12)/0.1,k=e6(k0);v6a.set(sk6.x+0.9,FLY6,sk6.z+0.55);arc6(PCD,sk6,v6a,k,0.5);PCD.rotation.set(k*4,0,k*2);PCD.scale.setScalar(inS6(PCD)+(PCD.userData.s0-inS6(PCD))*e6(cl6(k0/0.5)));}
+        else{const k=cl6((q-0.22)/0.15);PCD.position.set(sk6.x+0.9+k*1.7,FLY6-(k>0.6?Math.pow((k-0.6)/0.4,2)*1.6:0),sk6.z+0.55);PCD.rotation.set(4,0,2+k*10);}
+        SPARE.visible=q>0.38;{const b=cl6((q-0.38)/0.1);const u=(b-0.75)/0.25;SPARE.position.set(sk6.x-1.05,b<0.75?1.6-Math.pow(b/0.75,2)*2.97:-1.37+0.12*4*u*(1-u),0.45);}
+        PCD2.visible=q>0.5;{const c0=cl6((q-0.5)/0.14);v6b.set(sk6.x-1.05,-1.15,0.45);into6(PCD2,v6b,c0,0.5);PCD2.rotation.set(0,(1-e6(c0))*4,0);if(c0>=1&&lid<0.2)PCD2.visible=false;}
+        if(q>0.47&&q<0.49)shake=0.02;}
+      else if(ti===7){ /* the quality stamp presses an OK mark into the bench */
+        STAMP.visible=q<0.62;const a=e6(cl6((q-0.12)/0.16)),u=e6(cl6((q-0.36)/0.16));STAMP.position.set(1.05,1.4-a*2.89+u*2.9,0.35);STAMP.rotation.y=-0.3;
+        if(q>0.27&&q<0.33)shake=0.025;hs=1+(q>0.4?0.04*Math.pow(Math.max(0,Math.sin(t*5.2)),8):0);}
       if(p>=S6+L6*8){hs=1+0.04*Math.pow(Math.max(0,Math.sin(t*5.2)),8);bar=1;}
-      if(ti!==5)H6.position.x=0;HG6.rotation.x=-1.95*lid;H6.scale.setScalar(HS6*hs);H6.position.y=-0.62+(shake?Math.sin(t*50)*shake:0);H6.rotation.y=0.18+Math.sin(t*0.4)*0.08;
+      if(ti!==5)H6.position.x=0;HG6.rotation.x=-1.95*lid;H6.scale.setScalar(HS6*hs);H6.position.y=-0.62-droop*0.25+(shake?Math.sin(t*50)*shake:0);H6.rotation.x=0.04+droop;H6.rotation.y=0.18+Math.sin(t*0.4)*0.08;
       SK6.forEach((s,i)=>{if(s.led)s.led.material.color.set(i<10?'#2B6BF0':'#8C939C');});LAMP.material.color.set(lamp);BAR.scale.x=Math.max(0.01,bar);BAR.position.x=0.2-1.0*(1-bar);
       /* framing: bench in the middle of the free area */
-      const lwp=parseFloat(getComputedStyle(sec).paddingLeft)||0;const rcp=sec.querySelector('.c6-printer');const rb=rcp?rcp.getBoundingClientRect():null;const x0=W<900?10:lwp+20,x1=W<900?W-10:(rb&&rb.width?rb.left-r.left:W-300)-10;const cE=sec.querySelector('.c6-cap');const cb=cE?cE.getBoundingClientRect():null;const iE6=sec.querySelector('.c6-intro');const y1=(W<900&&ph==='intro'&&iE6?iE6.getBoundingClientRect().top-r.top:(cb&&cb.height&&ph!=='intro'?cb.top-r.top:H-30))-6,y0=20;
+      const lwp=parseFloat(getComputedStyle(sec).paddingLeft)||0;const rcp=sec.querySelector('.c6-printer');const rb=rcp?rcp.getBoundingClientRect():null;let x0=W<900?10:lwp+20;{const ie=sec.querySelector('.c6-intro');if(W>=900&&ph==='intro'&&ie){x0=Math.max(x0,ie.getBoundingClientRect().right-r.left+24);}}const x1=W<900?W-10:(rb&&rb.width?rb.left-r.left:W-300)-10;const cE=sec.querySelector('.c6-cap');const cb=cE?cE.getBoundingClientRect():null;const iE6=sec.querySelector('.c6-intro');const y1=(W<900&&ph==='intro'&&iE6?iE6.getBoundingClientRect().top-r.top:(cb&&cb.height&&ph!=='intro'?cb.top-r.top:H-30))-6,y0=20;
       const vis=Math.max(5.0*H/Math.max(200,y1-y0),5.2*H/Math.max(240,x1-x0));const dist=vis/(2*Math.tan(15*Math.PI/180));const cx=(x0+x1)/2,cy=(y0+y1)/2;const visW=vis*W/H;const ox=(cx/W-0.5)*visW,oy=(cy/H-0.5)*vis;
       cam6b.position.set(-ox+0.4,0.45+oy+0.9,dist);cam6b.lookAt(-ox,0.15+oy,0);cam6b.aspect=W/H;cam6b.updateProjectionMatrix();RIG.rotation.y=-0.22+Math.sin(t*0.3)*0.03;
       R6b.setScissorTest(false);R6b.setViewport(0,0,W,H);R6b.setClearColor(0,0);R6b.clear();R6b.render(sc6b,cam6b);
       /* DOM: caption + receipt */
-      if(ti!==c6last){c6last=ti;const i=Math.max(0,ti);const q2=(s)=>sec.querySelector(s);if(ti>=0){q2('.c6-cn').textContent='испытание '+(i<9?'0':'')+(i+1)+' / 08';q2('.c6-ct').textContent=T6R[i].t;q2('.c6-cd').textContent=T6R[i].d;if(cE){cE.classList.remove('flip');void cE.offsetWidth;cE.classList.add('flip');}}}
+      if(ti!==c6last){c6last=ti;const i=Math.max(0,ti);const q2=(s)=>sec.querySelector(s);if(ti>=0){const R=T6R[i];q2('.c6-cn').textContent='испытание '+(i<9?'0':'')+(i+1)+' / 08';q2('.c6-ct').textContent=R.t;q2('.c6-ca').textContent=R.a;q2('.c6-cd').textContent=R.d;
+          const vd=q2('.c6-vd');vd.textContent=(R.ok?'✓ ':'✕ ')+R.r.toLowerCase();vd.className='c6-vd '+(R.ok?'ok':'no');q2('.c6-rule em').textContent=R.rule;
+          const sp=q2('.c6-stamp');if(sp){sp.className='c6-stamp '+(R.ok?'ok':'no');sp.querySelector('b').textContent=R.ok?'можно':'нельзя';sp.querySelector('span').textContent=R.rule;}
+          if(cE){cE.classList.remove('flip');void cE.offsetWidth;cE.classList.add('flip');}}}
+      if(cE){const cs=ti<0?'wait':(st==='run'?'run':'res');if(cE.dataset.st!==cs)cE.dataset.st=cs;cE.style.setProperty('--q',String(ti<0?0:Math.min(1,q/0.72)));
+        cE.querySelectorAll('.c6-prog>i.cl').forEach((el,k)=>{const d=k<ti||(k===ti&&st!=='run')||p>=S6+L6*8;const ok=d&&!!T6R[k].ok,no=d&&!T6R[k].ok,c=k===ti&&p<S6+L6*8;if(el.classList.contains('ok')!==ok)el.classList.toggle('ok',ok);if(el.classList.contains('no')!==no)el.classList.toggle('no',no);if(el.classList.contains('c')!==c)el.classList.toggle('c',c);});}
+      {const sp=sec.querySelector('.c6-stamp');if(sp){const fin=p>=S6+L6*8;const show=ti>=0&&(st==='ok'||st==='no'||fin);if(fin!==!!sp.dataset.fin){if(fin){sp.dataset.fin='1';sp.className='c6-stamp ok'+(show?' on':'');sp.querySelector('b').textContent='годно';sp.querySelector('span').textContent='8 из 8 испытаний пройдено';}else{delete sp.dataset.fin;c6last=-2;}}if(sp.classList.contains('on')!==show)sp.classList.toggle('on',show);
+        if(show){H6.getWorldPosition(pt6);const hx=pt6.x;pt6.project(cam6b);const sx=(pt6.x+1)/2*W,sy=(1-pt6.y)/2*H;tA6.set(hx+0.75,0,0);H6.getWorldPosition(tB6);tB6.x+=0.75;tB6.project(cam6b);const rp=Math.abs((tB6.x+1)/2*W-sx);
+          const sw=sp.offsetWidth||180,sh2=sp.offsetHeight||70;let lx=sx+rp*0.9,ly=sy-rp*1.25;if(lx+sw>W-12)lx=Math.max(12,sx-rp*0.9-sw);ly=Math.max(16,Math.min(H-sh2-16,ly));
+          this._c6sp=this._c6sp||[lx,ly];this._c6sp[0]+=(lx-this._c6sp[0])*0.25;this._c6sp[1]+=(ly-this._c6sp[1])*0.25;sp.style.transform='translate('+this._c6sp[0].toFixed(1)+'px,'+this._c6sp[1].toFixed(1)+'px)';}}}
       const rows=sec.querySelectorAll('.c6-row');rows.forEach((el,i)=>{const on=i<8?(p>=S6+L6*(i+0.72)):(p>=S6+L6*8);if(el.classList.contains('on')!==on)el.classList.toggle('on',on);});};
     /* chapter 07 «Инструкция»: a booklet that opens and flips its pages on scroll; illustrations are rendered from the same 3D parts */
     const PW9=640,PH9=905,SC9=PW9/1024;const NL9=14;const PG9=[];for(let i=0;i<NL9*2;i++){const c=document.createElement('canvas');c.width=PW9;c.height=PH9;PG9.push(c);}[PG9[0],PG9[NL9*2-1]].forEach(c=>{c.width=1024;c.height=1448;});

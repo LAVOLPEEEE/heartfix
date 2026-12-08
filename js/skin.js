@@ -2,10 +2,10 @@
    a wobbly ink outline (SVG filter #wobB) and a hatched offset shadow — without touching their own markup or states */
 (function(){
   var SEL=['#ch-01 .c1-diag','#ch-04 .c4-card','#ch-04 .c4-fin','#ch-04 .c4-more','#ch-04 .c4-pop','#ch-04 .c4-tag','#ch-04 .c4tab',
-    '#ch-05 .c5-day','#ch-05 .c5-end','#ch-05 .c5-note','#ch-05 .c5-intro','#ch-06 .c6-cap','#ch-06 .c6-slot','#ch-06 .c6-intro',
+    '#ch-05 .c5-day','#ch-05 .c5-end','#ch-05 .c5-note','#ch-05 .c5-intro','#ch-06 .c6-cap','#ch-06 .c6-slot','#ch-06 .c6-intro','#ch-06 .c6-stamp','#ch-06 .c6-prog>i.cl','#ch-06 .c6-printer .c6-slot',
     '#ch-07 .c7-ctrl>button','#ch-08 .c9-chat','#ch-08 .c9-chips button','#ch-08 .c9-m.me','#ch-08 .c9-m.op','#ch-09 .c11-plaque',
     '#ch-10 .c10-add','#ch-10 .c10-go','#ch-10 .c10-step','#ch-10 .c10-sum','.hf-cart-go','.hf-ci','.hf-toast','.ld-msg',
-    '.sh-add','.sh-back','.sh-card','.sh-chat','.sh-banner','#ch-05 .c5-ticks button','#ch-09 .c11-map button'].join(',');
+    '.sh-add','.sh-back','.sh-card','.sh-chat','.sh-banner','#ch-05 .c5-ticks button','#ch-04 .c4-dots button','#ch-09 .c11-map button'].join(',');
   function skin(el){
     if(el.querySelector(':scope>.skx-bd'))return;
     var cs=getComputedStyle(el);
