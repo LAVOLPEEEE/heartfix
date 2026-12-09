@@ -1978,3 +1978,13 @@ html.hf-bk-open{overflow:hidden}
 @media (max-width:420px){.ps-list{grid-template-columns:1fr}}
 .hf-psy.open{translate:none}
 @media (max-width:899px){.ps-filters{grid-template-columns:1fr;gap:14px}.ps-langs{display:flex;flex-wrap:wrap;gap:8px 16px}.ps-mods{display:flex;flex-wrap:wrap;gap:4px}.ps-mods .sh-mod{width:auto;font-size:13px;padding:5px 8px}}
+.ps-dlg[hidden]{display:none!important}
+/* explicit colours: the viewer may run in dark colour-scheme, where buttons/inputs default to white text */
+.hf-psy,.hf-psy button,.hf-psy input,.hf-psy label,.ps-dlg button,.ps-dlg input{color:#121212}
+.hf-psy{color-scheme:light}
+.hf-psy .ps-fm .on,.hf-psy .ps-flag{color:#FBFBF8}
+.hf-psy .sh-tab{color:#4C4C47}.hf-psy .sh-tab[aria-selected=true]{color:#121212}
+.hf-psy .ps-kinds span{color:#2B6BF0}.hf-psy .ps-kinds small{color:#4C4C47}
+.hf-psy input::placeholder{color:#8A8A84}
+#ch-x1,#ch-x1 button{color-scheme:light}
+#ch-x1 button{color:#121212}
