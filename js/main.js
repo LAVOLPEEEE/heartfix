@@ -58,7 +58,7 @@ class Component extends DCLogic {
   init3D(){
     const T=window.THREE;const cv=document.getElementById('hf3d');if(!T||!cv||this._R)return;
     let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(err){return;}
-    this._R=R;R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.setClearColor(0x000000,0);
+    this._R=R;R.setPixelRatio(window.hfLite?1:Math.min(2,window.devicePixelRatio||1));R.setClearColor(0x000000,0);
     const scene=new T.Scene();const cam=new T.PerspectiveCamera(30,1.2,0.1,100);cam.position.set(0,0.4,15);
     scene.add(new T.AmbientLight(0xffffff,0.5));const dl=new T.DirectionalLight(0xffffff,0.95);dl.position.set(3.5,5,6);scene.add(dl);
     const gm=new T.DataTexture(new Uint8Array([90,90,90,255,175,175,175,255,255,255,255,255]),3,1,T.RGBAFormat);gm.minFilter=T.NearestFilter;gm.magFilter=T.NearestFilter;gm.needsUpdate=true;
@@ -262,7 +262,7 @@ class Component extends DCLogic {
       const shards=[];for(let j=0;j<7;j++){const sh=mesh(new T.TetrahedronGeometry(s0*0.045),j%3?B:W,wr,true);sh.visible=false;shards.push({m:sh,v:V3(0,0,0),w:V3(0,0,0)});}
       wr.userData={fit:1.22/s0,s0,sc:1,spin:0,t0:-9,lastSel:false,split:0,halves,shards,whole:g};wr.scale.setScalar(wr.userData.fit);sc1.add(wr);C1[i]=wr;});
     const cv1=document.getElementById('hf3d1');let R1=null;
-    const mkR1=()=>{if(!cv1)return null;let r=null;try{r=new T.WebGLRenderer({canvas:cv1,antialias:true,alpha:true});r.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);r.autoClear=false;}catch(err){r=null;}return r;};
+    const mkR1=()=>{if(!cv1)return null;let r=null;try{r=new T.WebGLRenderer({canvas:cv1,antialias:true,alpha:true});r.setPixelRatio(window.hfLite?1:Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);r.autoClear=false;}catch(err){r=null;}return r;};
     if(R1){const sec=document.getElementById('ch-01');if(sec)sec.classList.add('c1-3d');this._R1=R1;}
     let lt1=0;
     this._c1=(t)=>{if(!R1){if(!hfNear('ch-01'))return;R1=mkR1();this._R1=R1;if(!R1)return;}const sec=document.getElementById('ch-01');if(!sec)return;if(!sec.classList.contains('c1-3d'))sec.classList.add('c1-3d');
@@ -441,13 +441,13 @@ class Component extends DCLogic {
       xLastStep=step;
       {const sd=String(Math.floor(t*7)%5+1);if(sd!==this._xSeed){this._xSeed=sd;sec.querySelectorAll('#abAura feTurbulence').forEach((f,k)=>f.setAttribute('seed',String(+sd+k*7)));}}
       if(step!==2)return;
-      if(!RXr){const cv=document.getElementById('hf3dx');if(!cv)return;try{RXr=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});RXr.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));RXr.setClearColor(0,0);}catch(e){RXr=null;return;}this._RX=RXr;}
+      if(!RXr){const cv=document.getElementById('hf3dx');if(!cv)return;try{RXr=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});RXr.setPixelRatio(window.hfLite?1:Math.min(1.5,window.devicePixelRatio||1));RXr.setClearColor(0,0);}catch(e){RXr=null;return;}this._RX=RXr;}
       const cv=document.getElementById('hf3dx');const r=cv.getBoundingClientRect();const W=Math.round(r.width),H=Math.round(r.height);if(!W||!H)return;if(W!==this._xw||H!==this._xh){this._xw=W;this._xh=H;RXr.setSize(W,H,false);}
       xPop=Math.min(1,xPop+0.045);const pq=sm3(xPop,0,1);CTX.rotation.set(0.5,-0.55+Math.sin(t*0.5)*0.25+(1-pq)*1.4,0);CTX.position.y=Math.sin(t*1.2)*0.04+(1-pq)*0.3;CTX.scale.setScalar(0.85+0.15*pq);
       ctxCells.forEach((c,i)=>{const k=sm3(pq,0.2+i*0.05,0.45+i*0.05);const w=c.children[0];if(w){w.scale.setScalar(Math.max(0.0001,w.userData.f*back3x(k)));w.rotation.y=t*0.6+i;}c.visible=k>0.01;});
       camX.position.set(0,0.2,W/H<1?5.2:4.1);camX.lookAt(0,0,0);camX.aspect=W/H;camX.updateProjectionMatrix();RXr.setViewport(0,0,W,H);RXr.clear();RXr.render(scX,camX);};
     const b3cv3=document.getElementById('hf3d2');let R3=null;
-    const mkR3=()=>{if(!b3cv3)return null;let r=null;try{r=new T.WebGLRenderer({canvas:b3cv3,antialias:true,alpha:true});r.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
+    const mkR3=()=>{if(!b3cv3)return null;let r=null;try{r=new T.WebGLRenderer({canvas:b3cv3,antialias:true,alpha:true});r.setPixelRatio(window.hfLite?1:Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
     this._R3=R3;
     const sm3=(v,a,b)=>{const q=Math.min(1,Math.max(0,(v-a)/(b-a)));return q*q*(3-2*q);};const back3=(q)=>{const c1=1.7,c3=c1+1;return q<=0?0:1+c3*Math.pow(q-1,3)+c1*Math.pow(q-1,2);};
     const L3=(a,b,q)=>a+(b-a)*q;
@@ -522,7 +522,7 @@ class Component extends DCLogic {
     const C4=parts.map((src)=>{const c=ownMats(src.clone(true));c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.set(1,1,1);const bb=new T.Box3().setFromObject(c);const sz=bb.getSize(V3(0,0,0));const ct=bb.getCenter(V3(0,0,0));c.position.sub(ct);
       const wr=new T.Group();wr.add(c);wr.userData={fit:1.25/Math.max(sz.x,sz.y,sz.z*0.85,0.01),spin:0};wr.visible=false;sc4.add(wr);return wr;});
     const c4cv=document.getElementById('hf3d3');let R4=null;
-    const mkR4=()=>{if(!c4cv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:c4cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);r.autoClear=false;}catch(err){r=null;}return r;};
+    const mkR4=()=>{if(!c4cv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:c4cv,antialias:true,alpha:true});r.setPixelRatio(window.hfLite?1:Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);r.autoClear=false;}catch(err){r=null;}return r;};
     this._R4=R4;let c4lt=0,c4sel=-1,c4t0=0;
     this._c3=(t)=>{if(!R4){if(!hfNear('ch-03'))return;R4=mkR4();this._R4=R4;if(!R4)return;}const sec=document.getElementById('ch-03');if(!sec)return;const r=c4cv.getBoundingClientRect();if(r.bottom<0||r.top>(window.innerHeight||800)||!r.width)return;
       if(Math.round(r.width)!==this._c4w||Math.round(r.height)!==this._c4h){this._c4w=Math.round(r.width);this._c4h=Math.round(r.height);R4.setSize(this._c4w,this._c4h,false);}
@@ -697,7 +697,7 @@ class Component extends DCLogic {
     const sc6=new T.Scene();sc6.add(new T.AmbientLight(0xffffff,0.55));{const d=new T.DirectionalLight(0xffffff,0.95);d.position.set(3,4,5);sc6.add(d);}const cam6=new T.PerspectiveCamera(30,1.5,0.1,50);cam6.position.set(0,0.15,3.6);cam6.lookAt(0,0,0);const HOLD6=new T.Group();sc6.add(HOLD6);
     let popI=-1,popM=-1,popRot=0,popDrag=null;
     const c5cv=document.getElementById('hf3d4');let R5=null;
-    const mkR5=()=>{if(!c5cv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:c5cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);r.autoClear=false;}catch(err){r=null;}return r;};
+    const mkR5=()=>{if(!c5cv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:c5cv,antialias:true,alpha:true});r.setPixelRatio(window.hfLite?1:Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);r.autoClear=false;}catch(err){r=null;}return r;};
     this._R5=R5;
     const e3=(q)=>q<0.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;const cl=(v)=>Math.min(1,Math.max(0,v));
     const S0=0.2,SL=0.066;const seg=(i)=>S0+i*SL;const PE=seg(10);
@@ -854,7 +854,7 @@ class Component extends DCLogic {
     const winM=[0,1].map(i=>{const m=mkB(WTX.day,2.6,WINH,{op:i?0:1,au:0.04});m.position.z=0.02+i*0.005;m.renderOrder=-2+i;WIN.add(m);return m;});
     let winKey='day',winT0=-9;const winPick=(day,f,wx)=>{if(f<0.12)return wx<=1&&day%3===0?'fog':'dawn';if(f<0.68){if(wx===0)return 'rainday';if(wx===1)return day%4===0?'snow':'overcast';return 'day';}if(f<0.84)return wx===0?'rainday':'sunset';if(wx===0)return day<=3?'storm':'rainnight';return 'night';};
     const c7cv=document.getElementById('hf3d5');let R7=null;
-    const mkR7=()=>{if(!c7cv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:c7cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
+    const mkR7=()=>{if(!c7cv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:c7cv,antialias:true,alpha:true});r.setPixelRatio(window.hfLite?1:Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
     this._R7=R7;
     /* sky: drawn on a canvas, redrawn only when the hour or the day changes */
     const mixC=(a,b,k)=>{const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);const r=Math.round(((pa>>16)&255)*(1-k)+((pb>>16)&255)*k),g=Math.round(((pa>>8)&255)*(1-k)+((pb>>8)&255)*k),bl=Math.round((pa&255)*(1-k)+(pb&255)*k);return 'rgb('+r+','+g+','+bl+')';};
@@ -1038,7 +1038,7 @@ class Component extends DCLogic {
     /* a part that hits a full socket: kicked back toward the viewer, falls on the bench, one small bounce */
     const fall6=(o,a,gx,k)=>{if(k<0.75){const u=k/0.75;v6c.set(gx,FLY6,a.z+0.45);arc6(o,a,v6c,u,0.55);}else{const u=(k-0.75)/0.25;o.position.set(gx+u*0.16*Math.sign(gx-a.x||1),FLY6+0.12*4*u*(1-u),a.z+0.45);}};
     const c6cv=document.getElementById('hf3d6');let R6b=null;
-    const mkR6b=()=>{if(!c6cv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:c6cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
+    const mkR6b=()=>{if(!c6cv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:c6cv,antialias:true,alpha:true});r.setPixelRatio(window.hfLite?1:Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
     this._R6b=R6b;
     const cl6=(v)=>Math.min(1,Math.max(0,v));const e6=(q)=>q<0.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;const rn6=(n)=>{const x=Math.sin(n*91.7+13.1)*43758.5;return x-Math.floor(x);};
     const S6=0.06,L6=0.11;const tA6=V3(0,0,0),tB6=V3(0,0,0),sk6=V3(0,0,0),pt6=V3(0,0,0);
@@ -1219,7 +1219,7 @@ class Component extends DCLogic {
       for(let k=0;k<pos.length/3;k++){const bx=base[k*3];const j=Math.round(bx/ds);pos[k*3]=X[j];pos[k*3+2]=Z[j]+zOff;const sh=1-0.28*Math.sin(S[j])*Math.sin(u*Math.PI);col[k*3]=col[k*3+1]=col[k*3+2]=sh;}
       L.g.attributes.position.needsUpdate=true;L.g.attributes.color.needsUpdate=true;L.g.computeBoundingSphere();};
     let c9cv=document.getElementById('hf3d7');let R9=null;
-    const mkR9=()=>{if(!c9cv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:c9cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
+    const mkR9=()=>{if(!c9cv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:c9cv,antialias:true,alpha:true});r.setPixelRatio(window.hfLite?1:Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
     this._R9=R9;const cl9=(v)=>Math.min(1,Math.max(0,v));const e9=(q)=>q<0.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
     const SPN9=['обложка','стр. 1–2 · комплектация','стр. 3–4 · шаг 1','стр. 5–6 · шаги 2–3','стр. 7–8 · шаги 4–5','стр. 9–10 · шаги 6–7','стр. 11–12 · шаги 8–9','стр. 13–14 · шаги 10–11','стр. 15–16 · шаги 12–13','стр. 17–18 · шаги 14–15','стр. 19–20 · шаг 16 и модуль','стр. 21–22 · детали модуля','стр. 23–24 · подключение и неполадки','стр. 25–26 · гарантия и финал','задняя обложка'];
     let c9bound=false,c9k=-1;const F0=0.06,F1=0.94;
@@ -1238,7 +1238,7 @@ class Component extends DCLogic {
       this._bkSet=setOpen;
       {const hvE=()=>document.querySelector('#ch-02 .hv');let hvLast=null;
         const setHv=(on)=>{const hv=hvE(),c2=document.getElementById('ch-02');if(!hv||!c2)return;if(on){if(this._bkOpen)setOpen(false);const top=c2.getBoundingClientRect().top+scrollY;if(Math.abs(c2.getBoundingClientRect().top)>4&&c2.getBoundingClientRect().bottom<innerHeight){}
-            this._hvOpen=1;hvLast=document.activeElement;hv.classList.add('open');hv.setAttribute('aria-hidden','false');c2.classList.add('c2-hv-on');this._hvLid(1);setTimeout(()=>{const b=hv.querySelector('.hv-x');if(b)b.focus({preventScroll:true});},60);}
+            {const st=hv.parentElement;const r=st.getBoundingClientRect();const hh=56;if(Math.abs(r.top-hh)>2&&r.top<innerHeight)window.scrollBy({top:r.top-hh,behavior:'auto'});}this._hvOpen=1;hvLast=document.activeElement;hv.classList.add('open');hv.setAttribute('aria-hidden','false');c2.classList.add('c2-hv-on');this._hvLid(1);setTimeout(()=>{const b=hv.querySelector('.hv-x');if(b)b.focus({preventScroll:true});},60);}
           else{this._hvOpen=0;hv.classList.remove('open');hv.setAttribute('aria-hidden','true');c2.classList.remove('c2-hv-on');if(hvLast&&hvLast.focus)try{hvLast.focus({preventScroll:true});}catch(e){}}};
         this._hvSet=setHv;
         document.addEventListener('click',(ev)=>{const a=ev.target.closest('[data-heart]');if(a){ev.preventDefault();setHv(true);return;}if(ev.target.closest('#ch-02 .hv-x')){setHv(false);return;}const lb=ev.target.closest('#ch-02 .hv-lid');if(lb){const v=this._hvLid();lb.querySelector('span').textContent=v>0.5?'Закрыть люк':'Открыть люк';lb.setAttribute('aria-pressed',String(v>0.5));}});
@@ -1280,7 +1280,7 @@ class Component extends DCLogic {
     const HPA=parts.map((pp,i)=>{const c=ownMats(pp.clone(true));c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.set(1,1,1);const w=new T.Group();w.add(c);const bb=new T.Box3().setFromObject(w);const sz=bb.getSize(V3(0,0,0)),ct=bb.getCenter(V3(0,0,0));c.position.sub(ct);w.userData.fit=1/Math.max(sz.x,sz.y,sz.z,0.01);HALO.add(w);return w;});
     {const c=ownMats(CT.clone(true));c.position.set(0,0,0);c.quaternion.identity();c.scale.setScalar(1);const w=new T.Group();w.add(c);const bb=new T.Box3().setFromObject(w);const sz=bb.getSize(V3(0,0,0)),ct=bb.getCenter(V3(0,0,0));c.position.sub(ct);w.userData.fit=1.4/Math.max(sz.x,sz.y,sz.z,0.01);HALO.add(w);HPA.push(w);}
     const cAcv=document.getElementById('hf3d8');let RA=null;
-    const mkRA=()=>{if(!cAcv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:cAcv,antialias:true,alpha:true});r.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
+    const mkRA=()=>{if(!cAcv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:cAcv,antialias:true,alpha:true});r.setPixelRatio(window.hfLite?1:Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
     this._RA=RA;const clA=(v)=>Math.min(1,Math.max(0,v));const eA=(q)=>q<0.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
     const scarW=V3(0,0,0),scarN=V3(0,0,0),hcW=V3(0,0,0),cpA=V3(0,0,0),lkA=V3(0,0,0),cpB=V3(0,0,0),lkB=V3(0,0,0);let lineOn=-1;
     this._c8=(t)=>{if(!RA){if(!hfNear('ch-x8'))return;RA=mkRA();this._RA=RA;if(!RA)return;}const sec=document.getElementById('ch-x8');if(!sec)return;const sr=sec.getBoundingClientRect();const vh=window.innerHeight||800;if(sr.bottom<0||sr.top>vh)return;
@@ -1457,7 +1457,7 @@ class Component extends DCLogic {
       const m=new T.Mesh(new T.PlaneGeometry(1.7,1.275),new T.MeshBasicMaterial({map:tx}));m.position.set(i*GAP-1.65,2.3,-3.15);HALL.add(m);});
     const pvM=V3(0,0,0);
     const cMcv=document.getElementById('hf3d9');let RM=null;
-    const mkRM=()=>{if(!cMcv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:cMcv,antialias:true,alpha:true});r.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
+    const mkRM=()=>{if(!cMcv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:cMcv,antialias:true,alpha:true});r.setPixelRatio(window.hfLite?1:Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
     this._RM=RM;const clM=(v)=>Math.min(1,Math.max(0,v));const eM=(q)=>q<0.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
     let mLast=-2,mBound=false;const M0=0.08,ML=0.14;
     const bindM=(sec)=>{if(mBound&&sec.dataset.c11b)return;mBound=true;sec.dataset.c11b='1';const mp=sec.querySelector('.c11-map');if(!mp)return;mp.innerHTML='';MUS.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i<9?'0':'')+(i+1);b.setAttribute('aria-label','Экспонат '+(i+1));b.addEventListener('click',()=>{const st=sec.firstElementChild;const sr=sec.getBoundingClientRect();const stH=st.getBoundingClientRect().height;window.scrollTo({top:window.scrollY+sr.top-56+(M0+(i+0.5)*ML)*(sr.height-stH),behavior:'smooth'});});mp.appendChild(b);});};
@@ -1488,11 +1488,13 @@ class Component extends DCLogic {
     const cDraw=()=>{const n=HFC.items.reduce((a,b)=>a+b.q,0);document.querySelectorAll('.hf-cartbtn b').forEach(b=>{b.textContent=String(n);});
       const box=document.getElementById('hf-cart');if(!box)return;box.classList.toggle('empty',!n);const nn=box.querySelector('.hf-cart-n');if(nn)nn.textContent=n?n+' шт.':'';
       const list=box.querySelector('.hf-cart-list');if(list){list.innerHTML='';HFC.items.forEach((it,i)=>{const d=document.createElement('div');d.className='hf-ci';d.innerHTML='<b></b><span class="pr"></span><small></small><div class="q"><button type="button" aria-label="Меньше">−</button><span></span><button type="button" aria-label="Больше">+</button><button type="button" class="del">убрать</button></div>';d.querySelector('b').textContent=it.n;d.querySelector('small').textContent=it.s||'';d.querySelector('.pr').textContent=rubC(it.p*it.q);d.querySelector('.q span').textContent=String(it.q);
-        const bs=d.querySelectorAll('.q button');bs[0].addEventListener('click',()=>{it.q=Math.max(1,it.q-1);cSave();cDraw();});bs[1].addEventListener('click',()=>{it.q=Math.min(9,it.q+1);cSave();cDraw();});bs[2].addEventListener('click',()=>{HFC.items.splice(i,1);cSave();cDraw();});list.appendChild(d);});}
+        d.dataset.ci=String(i);const bs=d.querySelectorAll('.q button');bs[0].dataset.ca='-';bs[1].dataset.ca='+';bs[2].dataset.ca='x';if(it.one){bs[0].hidden=true;bs[1].hidden=true;}list.appendChild(d);});}
       const sm=box.querySelector('.hf-cart-sum');if(sm)sm.textContent=rubC(HFC.items.reduce((a,b)=>a+b.p*b.q,0));};
-    const cAdd=(it)=>{if(window.hfSnd)window.hfSnd.play('pling');const ex=HFC.items.find(x=>x.id===it.id);if(ex)ex.q=Math.min(9,ex.q+1);else HFC.items.push(Object.assign({q:1},it));cSave();cDraw();document.querySelectorAll('.hf-cartbtn').forEach(b=>{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');});cToast('Добавлено в корзину: '+it.n);};
+    const cAdd=(it)=>{if(window.hfSnd)window.hfSnd.play('pling');const ex=HFC.items.find(x=>x.id===it.id);if(ex&&!it.one)ex.q=Math.min(9,ex.q+1);else if(ex)Object.assign(ex,it);else HFC.items.push(Object.assign({q:1},it));cSave();cDraw();document.querySelectorAll('.hf-cartbtn').forEach(b=>{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');});cToast('Добавлено в корзину: '+it.n);};
     const cOpen=(on)=>{const box=document.getElementById('hf-cart');if(!box)return;box.classList.toggle('open',on);box.setAttribute('aria-hidden',on?'false':'true');if(on){const x=box.querySelector('.hf-cart-x');if(x)x.focus();}};
-    window.hfCart={add:cAdd,items:HFC.items,clear:()=>{HFC.items.length=0;cSave();cDraw();}};
+    window.hfCart={add:cAdd,items:HFC.items,clear:()=>{HFC.items.length=0;cSave();cDraw();},open:()=>{cDraw();cOpen(true);}};
+    if(!document.body.dataset.cdel){document.body.dataset.cdel='1';document.addEventListener('click',(ev)=>{const b=ev.target.closest('#hf-cart [data-ca]');if(!b)return;ev.preventDefault();ev.stopPropagation();const row=b.closest('[data-ci]');const i=row?+row.dataset.ci:-1;const it=HFC.items[i];if(!it)return;
+      if(b.dataset.ca==='-')it.q=Math.max(1,it.q-1);else if(b.dataset.ca==='+')it.q=Math.min(9,it.q+1);else HFC.items.splice(i,1);cSave();cDraw();},true);}
     let c12b=false;
     this._c12=()=>{{const ft=document.getElementById('hf-foot');const wh=document.querySelector('.wheel');if(ft&&wh){const on=ft.getBoundingClientRect().top<(window.innerHeight||800)*0.75;if(wh.classList.contains('hf-off')!==on)wh.classList.toggle('hf-off',on);}}if(c12b&&document.body.dataset.c12b)return;c12b=true;document.body.dataset.c12b='1';cDraw();
       document.addEventListener('click',(ev)=>{
@@ -1626,7 +1628,7 @@ class Component extends DCLogic {
         +'<div class="ps-fm">'+(o.on?'<span class="on">онлайн</span>':'')+(o.off?'<span class="off">очно · '+esc(o.c)+'</span>':'')+'</div>'
         +'<div class="ps-ln">'+o.l.map(k=>'<span>'+LN[k]+'</span>').join('')+'</div>'
         +'<div class="ps-pr"><b>'+rubO(o.p)+'</b> / 50&nbsp;мин</div>'
-        +'<div class="ps-btns"><button type="button" class="ps-trial" data-book="trial">Знакомство · бесплатно</button><button type="button" class="ps-more" data-book="full">Профиль и&nbsp;запись</button></div></article>';
+        +'<div class="ps-btns"><button type="button" class="ps-trial" data-psbook="trial">Знакомство · бесплатно</button><button type="button" class="ps-more" data-psbook="full">Профиль и&nbsp;запись</button></div></article>';
       const render=(root)=>{const list=root.querySelector('.ps-list');const q=PF.q.trim().toLowerCase();
         const r=PS.map((o,i)=>[o,i]).filter(([o])=>(PF.f==='all'||(PF.f==='on'?o.on:o.off))&&(!PF.l.size||o.l.some(k=>PF.l.has(k)))&&(PF.m<0||o.m.includes(PF.m))&&(!q||(o.n+' '+o.r+' '+o.c+' '+o.l.map(k=>LN[k]).join(' ')).toLowerCase().includes(q)));
         list.innerHTML=r.map(([o,i])=>card(o,i)).join('');root.querySelector('.ps-none').classList.toggle('on',!r.length);
@@ -1638,19 +1640,20 @@ class Component extends DCLogic {
       /* booking dialog */
       const DAYS=['вс','пн','вт','ср','чт','пт','сб'],MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
       let B=null,lastFocus=null;
+      const packP=(o)=>Math.round(o.p*4*0.85/10)*10;
       const slots=(i,d)=>{const base=[10,11,12,14,15,17,18,19,20];return base.filter((h,k)=>((i*7+d*3+k*5)%4)!==0).slice(0,5).map(h=>h+':00');};
       const dlgHTML=(root)=>{const o=PS[B.i];const now=new Date();const days=[];for(let d=1;d<=6;d++){const dt=new Date(now.getTime()+d*864e5);days.push({d,lab:DAYS[dt.getDay()]+' '+dt.getDate()+' '+MON[dt.getMonth()]});}
         if(B.day==null)B.day=1;const tr=B.kind==='trial';const fmts=[o.on?'on':null,o.off?'off':null].filter(Boolean);if(!fmts.includes(B.fmt))B.fmt=fmts[0];if(!o.l.includes(B.lang))B.lang=o.l[0];
-        if(B.done)return '<button type="button" class="ps-x" aria-label="Закрыть">×</button><div class="ps-ok"><div class="ps-av big"><img src="'+o.img+'" alt=""></div><h3>Готово! Ты&nbsp;записана</h3><p>'+(tr?'Бесплатное знакомство, 15&nbsp;минут':'Сессия, 50&nbsp;минут')+' · '+esc(B.dlab)+', '+B.t+' · '+(B.fmt==='on'?'онлайн':'очно, '+esc(o.c)+(o.a?', '+esc(o.a):''))+' · '+LN[B.lang]+'.</p><p>'+esc(o.n.split(' ')[0])+' напишет тебе за&nbsp;день до&nbsp;встречи'+(B.sync?' и&nbsp;уже видит твой прогресс по&nbsp;деталям':'')+'.</p><button type="button" class="ps-go ps-x2">Хорошо</button></div>';
+        if(B.done)return '<button type="button" class="ps-x" aria-label="Закрыть">×</button><div class="ps-ok"><div class="ps-av big"><img src="'+o.img+'" alt=""></div><h3>'+(tr?'Готово! Ты&nbsp;записана':'Сессия в&nbsp;корзине')+'</h3><p>'+(tr?'Бесплатное знакомство, 15&nbsp;минут':(B.kind==='pack'?'Пакет из&nbsp;4&nbsp;сессий, первая':'Сессия, 50&nbsp;минут'))+' · '+esc(B.dlab)+', '+B.t+' · '+(B.fmt==='on'?'онлайн':'очно, '+esc(o.c)+(o.a?', '+esc(o.a):''))+' · '+LN[B.lang]+'.</p><p>'+esc(o.n.split(' ')[0])+' напишет тебе за&nbsp;день до&nbsp;встречи'+(B.sync?' и&nbsp;уже видит твой прогресс по&nbsp;деталям':'')+'.'+(tr?'':' Время держим за&nbsp;тобой 24&nbsp;часа&nbsp;— оплати в&nbsp;корзине.')+'</p><div class="ps-gos">'+(tr?'':'<button type="button" class="ps-go" data-opencart>Открыть корзину</button>')+'<button type="button" class="ps-go ps-pay ps-x2">'+(tr?'Хорошо':'Выбрать ещё')+'</button></div></div>';
         return '<button type="button" class="ps-x" aria-label="Закрыть">×</button><div class="ps-dl"><div class="ps-dhd"><div class="ps-av big"><img src="'+o.img+'" alt=""></div><div><h3>'+esc(o.n)+'</h3><div class="ps-r">'+esc(o.r)+' · '+esc(o.c)+' · '+o.y+' '+yrs(o.y)+'</div><p>'+esc(o.ab)+'</p>'
           +'<div class="ps-ln">'+o.l.map(k=>'<span>'+LN[k]+'</span>').join('')+'</div><div class="ps-tags">с&nbsp;модулями: '+o.m.map(k=>MODN[k]).join(', ')+'</div></div></div>'
-          +'<div class="ps-step"><div class="ps-sk">1 · что записываем</div><div class="ps-kinds"><button type="button" data-k="trial" aria-pressed="'+tr+'"><b>Знакомство</b><span>15&nbsp;мин · бесплатно</span><small>поговорить и&nbsp;понять, подходите ли вы друг другу</small></button><button type="button" data-k="full" aria-pressed="'+(!tr)+'"><b>Сессия</b><span>50&nbsp;мин · '+rubO(o.p)+'</span><small>полноценная встреча по&nbsp;твоей истории</small></button></div></div>'
+          +'<div class="ps-step"><div class="ps-sk">1 · что записываем</div><div class="ps-kinds k3"><button type="button" data-k="trial" aria-pressed="'+tr+'"><b>Знакомство</b><span>15&nbsp;мин · бесплатно</span><small>поговорить и&nbsp;понять, подходите ли вы друг другу</small></button><button type="button" data-k="full" aria-pressed="'+(B.kind==='full')+'"><b>Сессия</b><span>50&nbsp;мин · '+rubO(o.p)+'</span><small>одна встреча по&nbsp;твоей истории</small></button><button type="button" data-k="pack" aria-pressed="'+(B.kind==='pack')+'"><b>Пакет на&nbsp;26&nbsp;дней</b><span>4 сессии · '+rubO(packP(o))+'</span><small>раз в&nbsp;неделю, пока идёт набор · −15%</small></button></div></div>'
           +'<div class="ps-step"><div class="ps-sk">2 · формат и&nbsp;язык</div><div class="ps-row"><div class="pb-seg ps-seg" role="group" aria-label="Формат">'+fmts.map(f=>'<button type="button" class="pb-b" data-fmt="'+f+'" aria-pressed="'+(B.fmt===f)+'">'+(f==='on'?'онлайн':'очно · '+esc(o.c))+'</button>').join('')+'</div>'
           +'<div class="pb-seg ps-seg" role="group" aria-label="Язык">'+o.l.map(k=>'<button type="button" class="pb-b" data-lang="'+k+'" aria-pressed="'+(B.lang===k)+'">'+LN[k]+'</button>').join('')+'</div></div>'+(B.fmt==='off'&&o.a?'<div class="ps-addr">адрес: '+esc(o.c)+', '+esc(o.a)+'</div>':'')+(o.off?'':'<div class="ps-addr">очно не&nbsp;принимает&nbsp;— только онлайн</div>')+'</div>'
           +'<div class="ps-step"><div class="ps-sk">3 · день и&nbsp;время <i>(по&nbsp;твоему часовому поясу)</i></div><div class="ps-days">'+days.map(x=>'<button type="button" data-day="'+x.d+'" data-lab="'+x.lab+'" aria-pressed="'+(B.day===x.d)+'">'+x.lab+'</button>').join('')+'</div><div class="ps-times">'+slots(B.i,B.day).map(t=>'<button type="button" data-t="'+t+'" aria-pressed="'+(B.t===t)+'">'+t+'</button>').join('')+'</div></div>'
           +'<div class="ps-step"><div class="ps-sk">4 · контакты</div><div class="ps-row"><label class="ps-f"><span>Имя</span><input type="text" class="ps-name" autocomplete="name" value="'+esc(B.name||'')+'"></label><label class="ps-f"><span>Телефон или Telegram</span><input type="text" class="ps-tel" autocomplete="tel" value="'+esc(B.tel||'')+'"></label></div>'
           +'<label class="sh-ck ps-sync"><input type="checkbox" class="ps-syncb"'+(B.sync?' checked':'')+'><span>Проходить набор вместе: психолог видит, какие детали я&nbsp;поставила</span></label></div>'
-          +'<div class="ps-foot"><div class="ps-sum">'+(tr?'<b>0&nbsp;₽</b> знакомство':'<b>'+rubO(o.p)+'</b> сессия')+'</div><button type="button" class="ps-go">'+(tr?'Записаться на&nbsp;знакомство':'Записаться на&nbsp;сессию')+'</button></div><p class="ps-err" aria-live="polite"></p></div>';};
+          +'<div class="ps-foot"><div class="ps-sum">'+(tr?'<b>0&nbsp;₽</b> знакомство':(B.kind==='pack'?'<b>'+rubO(packP(o))+'</b> 4 сессии, первая · '+esc(B.dlab||'')+'':'<b>'+rubO(o.p)+'</b> сессия'))+'</div>'+(tr?'<button type="button" class="ps-go">Записаться на&nbsp;знакомство</button>':'<div class="ps-gos"><button type="button" class="ps-go ps-pay" data-pay="cart">В&nbsp;корзину</button><button type="button" class="ps-go" data-pay="now">Оплатить сейчас</button></div>')+'</div><p class="ps-err" aria-live="polite"></p></div>';};
       const dlgDraw=(root)=>{const d=root.querySelector('.ps-dlg');d.querySelector('.ps-dbox').innerHTML=dlgHTML(root);};
       const dlgOpen=(root,i,kind)=>{B={i,kind,day:1,t:null,fmt:null,lang:null,sync:true,done:false};lastFocus=document.activeElement;const d=root.querySelector('.ps-dlg');d.hidden=false;dlgDraw(root);requestAnimationFrame(()=>d.classList.add('open'));setTimeout(()=>{const x=d.querySelector('.ps-x');if(x)x.focus();},60);};
       const dlgClose=(root)=>{const d=root.querySelector('.ps-dlg');d.classList.remove('open');setTimeout(()=>{d.hidden=true;},250);B=null;if(lastFocus&&lastFocus.focus)try{lastFocus.focus();}catch(e){}};
@@ -1667,7 +1670,7 @@ class Component extends DCLogic {
             const tb=t.closest('.ps-fmt .sh-tab');if(tb){PF.f=tb.dataset.f;chips(root);render(root);return;}
             const md=t.closest('.ps-mods .sh-mod');if(md){PF.m=+md.dataset.m;chips(root);render(root);return;}
             if(t.closest('.ps-reset')){PF.f='all';PF.q='';PF.l.clear();PF.m=-1;root.querySelector('.ps-q').value='';chips(root);render(root);return;}
-            const bk=t.closest('.ps-card [data-book]');if(bk){dlgOpen(root,+bk.closest('.ps-card').dataset.i,bk.dataset.book);return;}
+            const bk=t.closest('.ps-card [data-psbook]');if(bk){e.stopPropagation();dlgOpen(root,+bk.closest('.ps-card').dataset.i,bk.dataset.psbook);return;}
             const cd=t.closest('.ps-card');if(cd&&!t.closest('button')){dlgOpen(root,+cd.dataset.i,'trial');return;}
             if(!B)return;
             if(t.closest('.ps-x,.ps-x2')||t.classList.contains('ps-dlg')){dlgClose(root);return;}
@@ -1676,8 +1679,11 @@ class Component extends DCLogic {
             const l=t.closest('[data-lang]');if(l){B.lang=l.dataset.lang;dlgDraw(root);return;}
             const d=t.closest('[data-day]');if(d){B.day=+d.dataset.day;B.dlab=d.dataset.lab;B.t=null;dlgDraw(root);return;}
             const tm=t.closest('[data-t]');if(tm){B.t=tm.dataset.t;if(!B.dlab){const db=root.querySelector('.ps-days [aria-pressed=true]');B.dlab=db?db.dataset.lab:'';}dlgDraw(root);return;}
+            if(t.closest('[data-opencart]')){dlgClose(root);psOpen(false);setTimeout(()=>window.hfCart.open(),350);return;}
             if(t.closest('.ps-go')){const er=root.querySelector('.ps-err');const miss=!B.t?'Выбери время':(!(B.name||'').trim()?'Напиши имя':(!(B.tel||'').trim()?'Оставь телефон или Telegram':''));if(miss){er.textContent=miss;return;}
-              if(!B.dlab){const db=root.querySelector('.ps-days [aria-pressed=true]');B.dlab=db?db.dataset.lab:'';}B.done=true;dlgDraw(root);const x=root.querySelector('.ps-x2');if(x)x.focus();return;}});
+              if(!B.dlab){const db=root.querySelector('.ps-days [aria-pressed=true]');B.dlab=db?db.dataset.lab:'';}if(B.kind!=='trial'){const o=PS[B.i];const pk=B.kind==='pack';cAdd({id:'psy-'+B.i+'-'+B.kind+'-'+B.day+'-'+B.t,one:true,n:(pk?'Пакет 4 сессии · ':'Сессия · ')+o.n,s:B.dlab+', '+B.t+' · '+(B.fmt==='on'?'онлайн':'очно, '+o.c)+' · '+LN[B.lang],p:pk?packP(o):o.p});
+                if(t.closest('[data-pay=now]')){dlgClose(root);psOpen(false);setTimeout(()=>window.hfCart.open(),350);return;}}
+              B.done=true;dlgDraw(root);const x=root.querySelector('.ps-x2');if(x)x.focus();return;}});
           document.addEventListener('keydown',(ev)=>{if(ev.key!=='Escape'||!root.classList.contains('open'))return;if(B){dlgClose(root);return;}psOpen(false);});
           {const ft=document.getElementById('hf-foot');if(ft&&!root.querySelector('.ps-ftc')){const c=ft.cloneNode(true);c.removeAttribute('id');c.classList.add('ps-ftc');const f=c.querySelector('.hf-ft-mail');if(f)f.remove();c.querySelectorAll('.hf-ft-set').forEach(e=>e.remove());root.appendChild(c);}}}
         if(on){chips(root);render(root);}
@@ -1732,7 +1738,7 @@ class Component extends DCLogic {
     const tmp=V3(0,0,0),pw=V3(0,0,0),look=V3(0,0,0);
     if(this._sel==null)this._sel=-1;
     const pc=document.getElementById('hfPart');let R2=null,sc2=null,cam2=null,holder=null,shown=-2;
-    if(pc){try{R2=new T.WebGLRenderer({canvas:pc,antialias:true,alpha:true});R2.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R2.setClearColor(0x000000,0);}catch(err){R2=null;}
+    if(pc){try{R2=new T.WebGLRenderer({canvas:pc,antialias:true,alpha:true});R2.setPixelRatio(window.hfLite?1:Math.min(2,window.devicePixelRatio||1));R2.setClearColor(0x000000,0);}catch(err){R2=null;}
       if(R2){sc2=new T.Scene();sc2.add(new T.AmbientLight(0xffffff,0.55));const d2=new T.DirectionalLight(0xffffff,0.95);d2.position.set(3,4,5);sc2.add(d2);cam2=new T.PerspectiveCamera(30,1.5,0.1,50);cam2.position.set(0,0.25,4.4);cam2.lookAt(0,0,0);holder=new T.Group();sc2.add(holder);}}
     this._R2=R2;
     const ray=new T.Raycaster();const ndc=new T.Vector2();
@@ -1742,6 +1748,7 @@ class Component extends DCLogic {
     cv.addEventListener('pointerdown',onDown);cv.addEventListener('pointermove',onHover);
     const clock=new T.Clock();
     const loop=()=>{if(this._dead){window.removeEventListener('pointermove',onMove);return;}if(document.getElementById('hf3d')!==cv||(cv1&&document.getElementById('hf3d1')!==cv1)||(b3cv3&&document.getElementById('hf3d2')!==b3cv3)||(c4cv&&document.getElementById('hf3d3')!==c4cv)||(c5cv&&document.getElementById('hf3d4')!==c5cv)||(c7cv&&document.getElementById('hf3d5')!==c7cv)||(c6cv&&document.getElementById('hf3d6')!==c6cv)||(c9cv&&document.getElementById('hf3d7')!==c9cv)||(cAcv&&document.getElementById('hf3d8')!==cAcv)||(cMcv&&document.getElementById('hf3d9')!==cMcv)||(pc&&document.getElementById('hfPart')!==pc)){window.removeEventListener('pointermove',onMove);try{R.dispose();if(R2)R2.dispose();if(this._R1)this._R1.dispose();if(this._R3)this._R3.dispose();if(this._R4)this._R4.dispose();if(this._R5)this._R5.dispose();if(this._R7)this._R7.dispose();if(this._R6b)this._R6b.dispose();if(this._R9)this._R9.dispose();if(this._RA)this._RA.dispose();if(this._RM)this._RM.dispose();if(this._RX)this._RX.dispose();}catch(err){}this._RX=null;this._cX=null;this._RM=null;this._c11=null;this._c12=null;this._c13=null;this._c14=null;this._RA=null;this._c8=null;this._c9=null;this._c10=null;this._R9=null;this._c7=null;this._R6b=null;this._c6=null;this._R7=null;this._c5=null;this._R5=null;this._c4=null;this._R4=null;this._c3=null;this._R1=null;this._c1=null;this._R3=null;this._c2=null;this._R2=null;this._R=null;this._w=0;this._h=0;this.init3D();return;}this._rafG=requestAnimationFrame(loop);
+      if(window.hfLite){this._fk=(this._fk||0)+1;if(this._fk%2)return;}
       const t=window.hfCalm?(this._tCalm!=null?this._tCalm:(this._tCalm=clock.getElapsedTime())):(this._tCalm=null,clock.getElapsedTime());const dt=Math.min(0.05,t-(this._lt||t));this._lt=t;const tg=this._tA||0;const cur=this._Ac||0;const sp=tg>cur?0.13:0.3;this._Ac=cur+Math.sign(tg-cur)*Math.min(Math.abs(tg-cur),dt*sp);const A=this._Ac;const e=1-A;if(Math.abs((this._lastPa||0)-A)>0.01||(A===tg&&this._lastPa!==A)){this._lastPa=A;this.setState({pa:A});}SEED.value=(Math.floor(t*7)%5)*0.73;
       const w=cv.clientWidth,h=cv.clientHeight;if(w&&h&&(w!==this._w||h!==this._h)){this._w=w;this._h=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
       const ti=this._insp||0;const icur=this._ic||0;this._ic=icur+Math.sign(ti-icur)*Math.min(Math.abs(ti-icur),dt*1.3);const ic=sm(this._ic);const open=Math.max(sm((A-0.02)/0.09)*(1-sm((A-0.74)/0.1)),ic);const zoom=Math.max(sm((A-0.03)/0.1)*(1-sm((A-0.76)/0.12)),ic);
@@ -1763,7 +1770,7 @@ class Component extends DCLogic {
       shadow.scale.set(0.9+0.15*A,1,1);
       if(R2){const sl=this._photo==null?0:this._photo;if(sl!==shown){shown=sl;while(holder.children.length)holder.remove(holder.children[0]);const c=parts[sl].clone(true);c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.setScalar(1);c.updateMatrixWorld(true);const box=new T.Box3().setFromObject(c);const sz=box.getSize(V3(0,0,0));const ct=box.getCenter(V3(0,0,0));c.position.sub(ct);const wr=new T.Group();wr.add(c);wr.scale.setScalar(1.3/Math.max(sz.x,sz.y,sz.z,0.01));holder.add(wr);}
         holder.rotation.y=t*0.8;holder.rotation.x=Math.sin(t*0.6)*0.25;const pw2=pc.clientWidth,ph2=pc.clientHeight;if(pw2&&ph2&&(pw2!==this._pw||ph2!==this._ph)){this._pw=pw2;this._ph=ph2;R2.setSize(pw2,ph2,false);cam2.aspect=pw2/ph2;cam2.updateProjectionMatrix();}R2.render(sc2,cam2);}
-      R.render(scene,cam);if(this._c1)this._c1(t);if(this._c2)this._c2(t);if(this._cX)this._cX(t);if(this._c3)this._c3(t);if(this._c4)this._c4(t);if(this._c5)this._c5(t);if(this._c6)this._c6(t);if(this._c7)this._c7(t);if(this._c8)this._c8(t);if(this._c9)this._c9(t);if(this._c10)this._c10(t);if(this._c11)this._c11(t);if(this._c12)this._c12(t);if(this._c13)this._c13(t);if(this._c14)this._c14(t);};
+      if(cv.getBoundingClientRect().bottom>-20)R.render(scene,cam);if(this._c1)this._c1(t);if(this._c2)this._c2(t);if(this._cX)this._cX(t);if(this._c3)this._c3(t);if(this._c4)this._c4(t);if(this._c5)this._c5(t);if(this._c6)this._c6(t);if(this._c7)this._c7(t);if(this._c8)this._c8(t);if(this._c9)this._c9(t);if(this._c10)this._c10(t);if(this._c11)this._c11(t);if(this._c12)this._c12(t);if(this._c13)this._c13(t);if(this._c14)this._c14(t);};
     loop();this.setState({three:true});
   }
   renderVals(){

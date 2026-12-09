@@ -1988,3 +1988,24 @@ html.hf-bk-open{overflow:hidden}
 .hf-psy input::placeholder{color:#8A8A84}
 #ch-x1,#ch-x1 button{color-scheme:light}
 #ch-x1 button{color:#121212}
+.hf-toast{pointer-events:none}
+.ps-kinds.k3{grid-template-columns:repeat(3,1fr)}
+.ps-gos{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.ps-ok .ps-gos{justify-content:center;margin-top:12px}.ps-ok .ps-go{margin-top:0}
+.ps-pay{background:#FBFBF8}
+#hf-cart button{color:#121212}#hf-cart{color-scheme:light}
+#hf-cart .hf-ci .q button[hidden]{display:none}
+@media (max-width:899px){.ps-kinds.k3{grid-template-columns:1fr}.ps-gos{justify-content:stretch}.ps-gos .ps-go{flex:1}}
+.hf-obj{position:relative;isolation:isolate;margin:16px 0 0;max-width:380px;padding:9px 12px 10px;font-size:13px;line-height:1.45;color:#2A2A28}
+.hf-obj::before{content:'';position:absolute;inset:0;translate:5px 6px;background:repeating-linear-gradient(-45deg,#121212 0 1.4px,transparent 1.4px 6px);z-index:-2}
+.hf-obj::after{content:'';position:absolute;inset:0;background:#FBFBF8;border:2px dashed #121212;z-index:-1}
+.hf-obj b{display:block;margin-bottom:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#2B6BF0}
+@media (max-width:899px){.hf-obj{font-size:12px;padding:7px 10px}}
+
+/* light mode for phones: no SVG filters (they re-rasterise every frame), no endless decorative loops */
+html.hf-lite *,html.hf-lite *::before,html.hf-lite *::after{filter:none!important}
+html.hf-lite #ch-x1 .ab-trk,html.hf-lite #ch-x1 .ab-stamp>text,html.hf-lite #ch-x1 .ab-hz,html.hf-lite #ch-10 .c10-tag{animation-duration:0s!important;animation-iteration-count:1!important}
+html.hf-lite #ch-x1 .ab-row{overflow-x:auto;scrollbar-width:none}
+#ch-x1 .ab-note{margin-top:14px;max-width:470px;opacity:1}
+#ch-02 .hv-hd{max-height:calc(100% - 140px);overflow:auto}
+#ch-x1 .ab-st p.ab-note{font-size:14px;line-height:1.45;margin-top:14px}@media (max-width:899px){#ch-x1 .ab-st p.ab-note{font-size:12px;margin-top:8px}}
