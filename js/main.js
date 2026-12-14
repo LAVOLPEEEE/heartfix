@@ -206,7 +206,10 @@ class Component extends DCLogic {
       tri(N,TC,TL,W);tri(N,TR,TC,W);tri(N,KB,TC,B);tri(N,TC,KB,B);
       [[N,TL],[N,TR],[N,TC],[N,KB],[TL,TC],[TR,TC],[TC,KB]].forEach(e=>{mesh(new T.TubeGeometry(new T.LineCurve3(e[0],e[1]),1,0.012,6,false),'#121212',k,false);});
       const tr=[];for(let i=0;i<=14;i++){tr.push(V3(-0.46-i*0.045,0.04+Math.sin(i*0.8)*0.04,0));}const dl=new T.Line(new T.BufferGeometry().setFromPoints(tr),new T.LineDashedMaterial({color:'#2B6BF0',dashSize:0.03,gapSize:0.025}));dl.computeLineDistances();k.add(dl);});
-    const hfNear=(id)=>{const e=document.getElementById(id);if(!e)return false;const b=e.getBoundingClientRect();const v=window.innerHeight||800;return b.bottom>-v*0.6&&b.top<v*1.6;};
+    const hfWarmL=[];const hfWarmR=(r,fn)=>{if(!r)return;const go=()=>{try{(fn()||[]).forEach(([sc,cm])=>{if(!sc||!cm)return;r.compile(sc,cm);sc.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];ms.forEach(m=>{for(const k in m){const v=m[k];const im=v&&v.isTexture?v.image:null;if(im&&(im.width||im.data)&&im.complete!==false){try{r.initTexture(v);}catch(e){}}}});});});}catch(e){}};if(window.hfWarming){hfWarmL.push(go);go();}};
+    /* while the loading screen is up: build every 3D chapter one by one, compile its shaders, upload textures, and fetch the pictures used further down */
+    if(window.hfWarming&&!window.hfWarmStarted){window.hfWarmStarted=1;const ids=['ch-01','ch-02','ch-03','ch-04','ch-05','ch-06','ch-09','ch-x8'];let i=0;const step=()=>{if(!window.hfWarming){window.hfWarmId=null;return;}window.hfWarmId=ids[i++]||null;if(i<=ids.length)setTimeout(step,420);};setTimeout(step,250);const PRE=["img/hero/bake.webp", "img/hero/call.webp", "img/hero/calm_window.webp", "img/hero/coffee_walk.webp", "img/hero/dream.webp", "img/hero/fake_ok.webp", "img/hero/floor_knees.webp", "img/hero/headphones_cry.webp", "img/hero/hold_cart.webp", "img/hero/joy.webp", "img/hero/kneel_fix.webp", "img/hero/laugh.webp", "img/hero/read_candle.webp", "img/hero/sing.webp", "img/hero/sleep.webp", "img/hero/smile_bag.webp", "img/hero/stand_part.webp", "img/hero/stretch.webp", "img/hero/tea.webp", "img/hero/text_night.webp", "img/hero/walk.webp", "img/hero/wave.webp", "img/hero/write.webp", "img/room/cal.webp", "img/room/calsheet.webp", "img/room/plant0.webp", "img/room/plant1.webp", "img/room/plant2.webp", "img/room/shelf.webp", "img/win/dawn.webp", "img/win/day.webp", "img/win/fog.webp", "img/win/night.webp", "img/win/overcast.webp", "img/win/rainday.webp", "img/win/rainnight.webp", "img/win/snow.webp", "img/win/storm.webp", "img/win/sunset.webp", "img/story/call.webp", "img/story/coffee_walk.webp", "img/story/floor_knees.webp", "img/story/headphones_cry.webp", "img/story/joy.webp", "img/story/stretch.webp", "img/story/text_night.webp", "img/story/wave.webp", "img/story/write.webp", "img/psy/doctor.webp", "img/psy/doctor_av.webp", "img/psy/p01.webp", "img/psy/p02.webp", "img/psy/p03.webp", "img/psy/p04.webp", "img/psy/p05.webp", "img/psy/p06.webp", "img/psy/p07.webp", "img/psy/p08.webp", "img/psy/p09.webp", "img/psy/p10.webp", "img/psy/p11.webp", "img/psy/p12.webp", "img/rev/r1a.webp", "img/rev/r1b.webp", "img/rev/r2a.webp", "img/rev/r2b.webp", "img/rev/r3a.webp", "img/rev/r3b.webp", "img/rev/r4a.webp", "img/rev/r4b.webp", "img/rev/r5a.webp", "img/rev/r5b.webp", "img/rev/r6a.webp", "img/rev/r6b.webp"];let j=0;const pl=()=>{if(!window.hfWarming||j>=PRE.length)return;const im=new Image();im.decoding='async';im.src=PRE[j++];const nx=()=>setTimeout(pl,30);(im.decode?im.decode():Promise.resolve()).then(nx,nx);};setTimeout(pl,400);setTimeout(()=>{if(window.hfWarming)hfWarmL.forEach(f=>f());},Math.max(1500,7400-performance.now()));}
+    const hfNear=(id)=>{if(window.hfWarmId===id)return true;const e=document.getElementById(id);if(!e)return false;const b=e.getBoundingClientRect();const v=window.innerHeight||800;return b.bottom>-v*0.6&&b.top<v*1.6;};
     /* chapter 01: the six "what broke it" objects in the same toon + boiling-ink style as the heart and the parts */
     const C1=[];const C1G=(build)=>{const g=new T.Group();build(g);C1.push(g);};const KR='#D9BE90',FL='#F2A33A';
     // 01 keyring for two: a heart split along a crack, two rings
@@ -265,7 +268,7 @@ class Component extends DCLogic {
     const mkR1=()=>{if(!cv1)return null;let r=null;try{r=new T.WebGLRenderer({canvas:cv1,antialias:true,alpha:true});r.setPixelRatio(window.hfLite?1:Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);r.autoClear=false;}catch(err){r=null;}return r;};
     if(R1){const sec=document.getElementById('ch-01');if(sec)sec.classList.add('c1-3d');this._R1=R1;}
     let lt1=0;
-    this._c1=(t)=>{if(!R1){if(!hfNear('ch-01'))return;R1=mkR1();this._R1=R1;if(!R1)return;}const sec=document.getElementById('ch-01');if(!sec)return;if(!sec.classList.contains('c1-3d'))sec.classList.add('c1-3d');
+    this._c1=(t)=>{if(!R1){if(!hfNear('ch-01'))return;R1=mkR1();this._R1=R1;if(!R1)return;hfWarmR(R1,()=>[[sc1,cam1]]);}const sec=document.getElementById('ch-01');if(!sec)return;if(!sec.classList.contains('c1-3d'))sec.classList.add('c1-3d');
       const r=cv1.getBoundingClientRect();if(r.bottom<0||r.top>(window.innerHeight||800)||!r.width)return;
       if(Math.round(r.width)!==this._c1w||Math.round(r.height)!==this._c1h){this._c1w=Math.round(r.width);this._c1h=Math.round(r.height);R1.setSize(this._c1w,this._c1h,false);}
       const dt=Math.min(0.05,Math.max(0,t-lt1));lt1=t;R1.setScissorTest(false);R1.clear();R1.setScissorTest(true);
@@ -466,7 +469,7 @@ class Component extends DCLogic {
         if(!dr)return;c2YawT=dr.yw+(e.clientX-dr.x)*0.011;c2PitchT=Math.max(-0.45,Math.min(0.7,dr.pt+(e.clientY-dr.y)*0.006));});
       const up=(e)=>{pts.delete(e.pointerId);if(pts.size<2)pin=null;if(pts.size===0){dr=null;sec.classList.remove('c2-drag');}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
       cv.addEventListener('wheel',e=>{if(!c2Spin)return;e.preventDefault();c2ZoomT=zc(c2ZoomT*Math.exp(e.deltaY*0.0012));},{passive:false});};
-    this._c2=(t)=>{if(!R3){if(!hfNear('ch-02'))return;R3=mkR3();this._R3=R3;if(!R3)return;}const sec=document.getElementById('ch-02');if(!sec)return;if(!sec.classList.contains('c2-3d'))sec.classList.add('c2-3d');if(!sec.dataset.c2b){sec.dataset.c2b='1';bindC2(sec);}
+    this._c2=(t)=>{if(!R3){if(!hfNear('ch-02'))return;R3=mkR3();this._R3=R3;if(!R3)return;hfWarmR(R3,()=>[[sc3,cam3],[scH,camH]]);}const sec=document.getElementById('ch-02');if(!sec)return;if(!sec.classList.contains('c2-3d'))sec.classList.add('c2-3d');if(!sec.dataset.c2b){sec.dataset.c2b='1';bindC2(sec);}
       const sr=sec.getBoundingClientRect();const vh=window.innerHeight||800;if(sr.bottom<0||sr.top>vh){c2Man=null;if(this._hvOpen&&this._hvSet)this._hvSet(false);return;}
       const stH=b3cv3.parentElement.getBoundingClientRect().height||vh;const p0=Math.min(1,Math.max(0,(56-sr.top)/Math.max(1,sr.height-stH)));const p=p0<0.2?p0*1.175:(p0<0.4?0.235:0.235+(p0-0.4)/0.6*0.765);const hp=Math.min(1,Math.max(0,(p0-0.2)/0.2));sec.classList.toggle('c2-hrt',p0>=0.2&&p0<0.4);
       if(sr.top<vh*0.8&&!sec.classList.contains('c2-in'))sec.classList.add('c2-in');const step=p0<0.4?0:(p<0.45?1:(p<0.7?2:3));if(sec.getAttribute('data-step')!==String(step))sec.setAttribute('data-step',String(step));sec.style.setProperty('--c2p',p.toFixed(3));
@@ -524,7 +527,7 @@ class Component extends DCLogic {
     const c4cv=document.getElementById('hf3d3');let R4=null;
     const mkR4=()=>{if(!c4cv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:c4cv,antialias:true,alpha:true});r.setPixelRatio(window.hfLite?1:Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);r.autoClear=false;}catch(err){r=null;}return r;};
     this._R4=R4;let c4lt=0,c4sel=-1,c4t0=0;
-    this._c3=(t)=>{if(!R4){if(!hfNear('ch-03'))return;R4=mkR4();this._R4=R4;if(!R4)return;}const sec=document.getElementById('ch-03');if(!sec)return;const r=c4cv.getBoundingClientRect();if(r.bottom<0||r.top>(window.innerHeight||800)||!r.width)return;
+    this._c3=(t)=>{if(!R4){if(!hfNear('ch-03'))return;R4=mkR4();this._R4=R4;if(!R4)return;hfWarmR(R4,()=>[[sc4,cam4]]);}const sec=document.getElementById('ch-03');if(!sec)return;const r=c4cv.getBoundingClientRect();if(r.bottom<0||r.top>(window.innerHeight||800)||!r.width)return;
       if(Math.round(r.width)!==this._c4w||Math.round(r.height)!==this._c4h){this._c4w=Math.round(r.width);this._c4h=Math.round(r.height);R4.setSize(this._c4w,this._c4h,false);}
       const dt=Math.min(0.05,Math.max(0,t-c4lt));c4lt=t;const st=this.state||{};const sel=st.p3||0;if(sel!==c4sel){c4sel=sel;c4t0=t;}
       R4.setScissorTest(false);R4.clear();R4.setScissorTest(true);
@@ -720,7 +723,7 @@ class Component extends DCLogic {
       const pvE=sec.querySelector('.c4-pv');if(pvE){pvE.addEventListener('pointerdown',(ev)=>{popDrag={x:ev.clientX,r:popRot};pvE.setPointerCapture(ev.pointerId);});pvE.addEventListener('pointermove',(ev)=>{if(popDrag)popRot=popDrag.r+(ev.clientX-popDrag.x)*0.01;});pvE.addEventListener('pointerup',()=>{popDrag=null;});}
       sec.querySelectorAll('.c4-dots button').forEach((b,i)=>b.addEventListener('click',()=>scrollToSeg(sec,seg(i)+SL*0.42)));
       window.addEventListener('keydown',(ev)=>{if(ev.key==='Escape'&&popI>=0)closePop(sec);});};
-    this._c4=(t)=>{if(!R5){if(!hfNear('ch-04'))return;R5=mkR5();this._R5=R5;if(!R5)return;}const sec=document.getElementById('ch-04');if(!sec)return;const sr=sec.getBoundingClientRect();const vh=window.innerHeight||800;if(sr.bottom<0||sr.top>vh)return;bind5(sec);
+    this._c4=(t)=>{if(!R5){if(!hfNear('ch-04'))return;R5=mkR5();this._R5=R5;if(!R5)return;hfWarmR(R5,()=>[[sc5,cam5],[sc6,cam6]]);}const sec=document.getElementById('ch-04');if(!sec)return;const sr=sec.getBoundingClientRect();const vh=window.innerHeight||800;if(sr.bottom<0||sr.top>vh)return;bind5(sec);
       const r=c5cv.getBoundingClientRect();const W=Math.round(r.width),H=Math.round(r.height);if(!W||!H)return;if(W!==this._c5w||H!==this._c5h){this._c5w=W;this._c5h=H;R5.setSize(W,H,false);}
       const p=cl((56-sr.top)/Math.max(1,sr.height-r.height));
       const st=this.state||{};const sel=st.sel!=null?st.sel:0;
@@ -888,7 +891,7 @@ class Component extends DCLogic {
     const bez=(o,a,c,b,k)=>{const u=1-k;o.set(u*u*a.x+2*u*k*c.x+k*k*b.x,u*u*a.y+2*u*k*c.y+k*k*b.y,u*u*a.z+2*u*k*c.z+k*k*b.z);return o;};
     const ecgY=(ph,health)=>{/* one heartbeat shape over phase 0..1 */const q=ph%1;let y=0;if(q<0.08)y=Math.sin(q/0.08*Math.PI)*0.12;else if(q<0.16)y=0;else if(q<0.19)y=-0.18*(q-0.16)/0.03;else if(q<0.23)y=-0.18+1.18*(q-0.19)/0.04;else if(q<0.27)y=1-1.35*(q-0.23)/0.04;else if(q<0.3)y=-0.35+0.35*(q-0.27)/0.03;else if(q<0.45)y=Math.sin((q-0.3)/0.15*Math.PI)*0.22;return y*(0.25+0.75*health);};
     let c7cam=null;const c5hit=[];let c5prevDone=0;const eo7=(q)=>1-Math.pow(1-q,3);
-    this._c5=(t)=>{if(!R7){if(!hfNear('ch-05'))return;R7=mkR7();this._R7=R7;if(!R7)return;}const sec=document.getElementById('ch-05');if(!sec)return;const sr=sec.getBoundingClientRect();const vh=window.innerHeight||800;if(sr.bottom<0||sr.top>vh)return;bind7(sec);
+    this._c5=(t)=>{if(!R7){if(!hfNear('ch-05'))return;R7=mkR7();this._R7=R7;if(!R7)return;hfWarmR(R7,()=>[[sc7,cam7]]);}const sec=document.getElementById('ch-05');if(!sec)return;const sr=sec.getBoundingClientRect();const vh=window.innerHeight||800;if(sr.bottom<0||sr.top>vh)return;bind7(sec);
       const r=c7cv.getBoundingClientRect();const W=Math.round(r.width),H=Math.round(r.height);if(!W||!H)return;if(W!==this._c7w||H!==this._c7h){this._c7w=W;this._c7h=H;R7.setSize(W,H,false);if(sec._ov)sec._ov.ov.setAttribute('viewBox','0 0 '+W+' '+H);}
       const p=cl7((56-sr.top)/Math.max(1,sr.height-r.height));const D=cl7((p-P0)/(P1-P0))*26;const day=Math.max(1,Math.min(26,Math.floor(D)+1));const f=p<P0?0.3:(p>=P1?0.35:D-Math.floor(D));const started=p>=P0;
       const st=this.state||{};const sel=st.sel!=null?st.sel:0;
@@ -1047,7 +1050,7 @@ class Component extends DCLogic {
     const bind6=(sec)=>{if(c6bound&&sec.dataset.c6b)return;c6bound=true;sec.dataset.c6b='1';const pp=sec.querySelector('.c6-paper');if(!pp)return;pp.innerHTML='';
       T6R.forEach((r,i)=>{const li=document.createElement('div');li.className='c6-row';li.innerHTML='<div class="c6-rl"><span>'+(i<9?'0':'')+(i+1)+' '+r.t.toUpperCase()+'</span><b class="'+(r.ok?'ok':'no')+'">'+(r.ok?'✓ ':'✕ ')+r.r+'</b></div><div class="c6-rr">→ '+r.rule+'</div>';pp.appendChild(li);});
       const tot=document.createElement('div');tot.className='c6-row c6-tot';tot.innerHTML='<div class="c6-rl"><span>ИТОГО</span><b class="ok">8 / 8 · ИЗДЕЛИЕ ГОДНО</b></div><div class="c6-bc" aria-hidden="true"></div>';pp.appendChild(tot);};
-    this._c6old=(t)=>{if(!R6b){if(!hfNear('ch-06'))return;R6b=mkR6b();this._R6b=R6b;if(!R6b)return;}const sec=document.getElementById('ch-06');if(!sec)return;const sr=sec.getBoundingClientRect();const vh=window.innerHeight||800;if(sr.bottom<0||sr.top>vh)return;bind6(sec);
+    this._c6old=(t)=>{if(!R6b){if(!hfNear('ch-06'))return;R6b=mkR6b();this._R6b=R6b;if(!R6b)return;hfWarmR(R6b,()=>[[sc6b,cam6b]]);}const sec=document.getElementById('ch-06');if(!sec)return;const sr=sec.getBoundingClientRect();const vh=window.innerHeight||800;if(sr.bottom<0||sr.top>vh)return;bind6(sec);
       const r=c6cv.getBoundingClientRect();const W=Math.round(r.width),H=Math.round(r.height);if(!W||!H)return;if(W!==this._c6w||H!==this._c6h){this._c6w=W;this._c6h=H;R6b.setSize(W,H,false);}
       const p=cl6((56-sr.top)/Math.max(1,sr.height-r.height));const pos=(p-S6)/L6;const ti=p<S6?-1:Math.min(7,Math.floor(pos));const q=ti<0?0:(p>=S6+L6*8?1:cl6(pos-ti));const done=p<S6?0:Math.min(8,Math.floor(pos+0.2));
       const st=ti<0?'wait':(q<0.72?'run':(T6R[ti].ok?'ok':'no'));const key=ti+':'+st;if(key!==dspKey){dspKey=key;dspDraw(ti,st);}
@@ -1255,7 +1258,7 @@ class Component extends DCLogic {
       document.addEventListener('keydown',(ev)=>{const bk=BKE();if(!bk||!bk.classList.contains('open'))return;if(ev.key==='Escape'){setOpen(false);}else if(ev.key==='ArrowRight'){ev.preventDefault();this._bkStep(1);}else if(ev.key==='ArrowLeft'){ev.preventDefault();this._bkStep(-1);}else if(ev.key==='Tab'){const f=[...bk.querySelectorAll('button:not([disabled])')];if(!f.length)return;const i=f.indexOf(document.activeElement);if(ev.shiftKey&&i<=0){ev.preventDefault();f[f.length-1].focus();}else if(!ev.shiftKey&&i===f.length-1){ev.preventDefault();f[0].focus();}}});
       if(location.hash==='#ch-07')setTimeout(()=>setOpen(true),400);}
     this._c7prep=()=>{if(c7ready)return;c7ready=true;c7thumbs();drawPages9(0);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>drawPages9());};
-    this._c7=(t)=>{if(!this._bkOpen)return;if(!c7ready)this._c7prep();{const cn=document.getElementById('hf3d7');if(cn&&cn!==c9cv){c9cv=cn;if(R9){try{R9.dispose();}catch(e){}}R9=null;}}if(!R9){R9=mkR9();this._R9=R9;if(!R9)return;}const sec=document.getElementById('ch-07');if(!sec)return;bind9(sec);
+    this._c7=(t)=>{if(!this._bkOpen)return;if(!c7ready)this._c7prep();{const cn=document.getElementById('hf3d7');if(cn&&cn!==c9cv){c9cv=cn;if(R9){try{R9.dispose();}catch(e){}}R9=null;}}if(!R9){R9=mkR9();this._R9=R9;if(!R9)return;hfWarmR(R9,()=>[[sc9,cam9]]);}const sec=document.getElementById('ch-07');if(!sec)return;bind9(sec);
       const r=c9cv.getBoundingClientRect();const W=Math.round(r.width),H=Math.round(r.height);if(!W||!H)return;if(W!==this._c9w||H!==this._c9h){this._c9w=W;this._c9h=H;R9.setSize(W,H,false);}
       {const tg=Math.max(0,Math.min(NL9,this._bkT||0));if(this._bkF==null)this._bkF=0;const dF=tg-this._bkF;this._bkF+=Math.sign(dF)*Math.min(Math.abs(dF),Math.max(0.03,Math.abs(dF)*0.09));}const p=1;const raw=this._bkF;const k0=Math.floor(raw);const fr=raw-k0;const f=Math.min(NL9,k0+e9(fr));
       const k=Math.min(NL9,Math.round(f));const st9=this.state||{};const sl9=st9.sel!=null?st9.sel:0;if(sl9!==pSel9)drawPages9(sl9);if(k!==c9k){c9k=k;const lab=sec.querySelector('.c7-lab');if(lab)lab.textContent=SPN9[k];sec.querySelectorAll('.c7-dots button').forEach((b,i)=>b.classList.toggle('on',i===k));const pv=sec.querySelector('.c7-prev'),nx=sec.querySelector('.c7-next');if(pv)pv.disabled=k===0;if(nx)nx.disabled=k===NL9;}
@@ -1284,7 +1287,7 @@ class Component extends DCLogic {
     const mkRA=()=>{if(!cAcv)return null;let r=null;try{r=new T.WebGLRenderer({canvas:cAcv,antialias:true,alpha:true});r.setPixelRatio(window.hfLite?1:Math.min(1.5,window.devicePixelRatio||1));r.setClearColor(0x000000,0);}catch(err){r=null;}return r;};
     this._RA=RA;const clA=(v)=>Math.min(1,Math.max(0,v));const eA=(q)=>q<0.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
     const scarW=V3(0,0,0),scarN=V3(0,0,0),hcW=V3(0,0,0),cpA=V3(0,0,0),lkA=V3(0,0,0),cpB=V3(0,0,0),lkB=V3(0,0,0);let lineOn=-1;
-    this._c8=(t)=>{if(!RA){if(!hfNear('ch-x8'))return;RA=mkRA();this._RA=RA;if(!RA)return;}const sec=document.getElementById('ch-x8');if(!sec)return;const sr=sec.getBoundingClientRect();const vh=window.innerHeight||800;if(sr.bottom<0||sr.top>vh)return;
+    this._c8=(t)=>{if(!RA){if(!hfNear('ch-x8'))return;RA=mkRA();this._RA=RA;if(!RA)return;hfWarmR(RA,()=>[[scA,camA]]);}const sec=document.getElementById('ch-x8');if(!sec)return;const sr=sec.getBoundingClientRect();const vh=window.innerHeight||800;if(sr.bottom<0||sr.top>vh)return;
       const r=cAcv.getBoundingClientRect();const W=Math.round(r.width),H=Math.round(r.height);if(!W||!H)return;if(W!==this._cAw||H!==this._cAh){this._cAw=W;this._cAh=H;RA.setSize(W,H,false);}
       const p=clA((56-sr.top)/Math.max(1,sr.height-r.height));
       const li=p<0.2?0:(p<0.42?1:(p<0.64?2:(p<0.82?3:4)));if(String(li)!==sec.getAttribute('data-ph')){sec.setAttribute('data-ph',String(li));}
@@ -1462,7 +1465,7 @@ class Component extends DCLogic {
     this._RM=RM;const clM=(v)=>Math.min(1,Math.max(0,v));const eM=(q)=>q<0.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
     let mLast=-2,mBound=false;const M0=0.08,ML=0.14;
     const bindM=(sec)=>{if(mBound&&sec.dataset.c11b)return;mBound=true;sec.dataset.c11b='1';const mp=sec.querySelector('.c11-map');if(!mp)return;mp.innerHTML='';MUS.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i<9?'0':'')+(i+1);b.setAttribute('aria-label','Экспонат '+(i+1));b.addEventListener('click',()=>{const st=sec.firstElementChild;const sr=sec.getBoundingClientRect();const stH=st.getBoundingClientRect().height;window.scrollTo({top:window.scrollY+sr.top-56+(M0+(i+0.5)*ML)*(sr.height-stH),behavior:'smooth'});});mp.appendChild(b);});};
-    this._c11=(t)=>{if(!RM){if(!hfNear('ch-09'))return;RM=mkRM();this._RM=RM;if(!RM)return;}const sec=document.getElementById('ch-09');if(!sec)return;const sr=sec.getBoundingClientRect();const vh=window.innerHeight||800;if(sr.bottom<0||sr.top>vh)return;bindM(sec);
+    this._c11=(t)=>{if(!RM){if(!hfNear('ch-09'))return;RM=mkRM();this._RM=RM;if(!RM)return;hfWarmR(RM,()=>[[scM,camM]]);}const sec=document.getElementById('ch-09');if(!sec)return;const sr=sec.getBoundingClientRect();const vh=window.innerHeight||800;if(sr.bottom<0||sr.top>vh)return;bindM(sec);
       const r=cMcv.getBoundingClientRect();const W=Math.round(r.width),H=Math.round(r.height);if(!W||!H)return;if(W!==this._cMw||H!==this._cMh){this._cMw=W;this._cMh=H;RM.setSize(W,H,false);}
       const p=clM((56-sr.top)/Math.max(1,sr.height-r.height));const f=(p-M0)/ML;const n=MUS.length;const i0=Math.max(0,Math.min(n-1,Math.floor(f)));const fr=f-Math.floor(f);
       /* the camera rests at each exhibit and walks between them */
@@ -1677,6 +1680,7 @@ class Component extends DCLogic {
       const dlgDraw=(root)=>{const d=root.querySelector('.ps-dlg');d.querySelector('.ps-dbox').innerHTML=dlgHTML(root);};
       const dlgOpen=(root,i,kind)=>{B={i,kind,day:1,t:null,fmt:null,lang:null,sync:true,done:false};lastFocus=document.activeElement;const d=root.querySelector('.ps-dlg');d.hidden=false;dlgDraw(root);requestAnimationFrame(()=>d.classList.add('open'));setTimeout(()=>{const x=d.querySelector('.ps-x');if(x)x.focus();},60);};
       const dlgClose=(root)=>{const d=root.querySelector('.ps-dlg');d.classList.remove('open');setTimeout(()=>{d.hidden=true;},250);B=null;if(lastFocus&&lastFocus.focus)try{lastFocus.focus();}catch(e){}};
+const psTop=(root)=>{requestAnimationFrame(()=>{if(root.scrollTop<4)return;root.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{if(root.scrollTop>4)root.scrollTop=0;},700);});};
       let psB=false;
       let psState=false;
       const psOpen=(on,pre)=>{const root=document.getElementById('hf-psy');psState=!!on;if(!root){document.documentElement.classList.toggle('hf-shop-open',!!(document.getElementById('hf-shop')&&document.getElementById('hf-shop').classList.contains('open')));return;}
@@ -1684,12 +1688,12 @@ class Component extends DCLogic {
         if(!root.dataset.psb){psB=true;root.dataset.psb='1';
           root.querySelector('.ps-back').addEventListener('click',()=>psOpen(false));
           root.querySelector('.ps-q').addEventListener('input',(e)=>{PF.q=e.target.value;render(root);});
-          root.addEventListener('change',(e)=>{const c=e.target.closest('.ps-langs input');if(c){c.checked?PF.l.add(c.value):PF.l.delete(c.value);render(root);}const sb=e.target.closest('.ps-syncb');if(sb&&B)B.sync=sb.checked;});
+          root.addEventListener('change',(e)=>{const c=e.target.closest('.ps-langs input');if(c){c.checked?PF.l.add(c.value):PF.l.delete(c.value);render(root);psTop(root);}const sb=e.target.closest('.ps-syncb');if(sb&&B)B.sync=sb.checked;});
           root.addEventListener('input',(e)=>{if(!B)return;if(e.target.classList.contains('ps-name'))B.name=e.target.value;if(e.target.classList.contains('ps-tel'))B.tel=e.target.value;});
           root.addEventListener('click',(e)=>{const t=e.target;
-            const tb=t.closest('.ps-fmt .sh-tab');if(tb){PF.f=tb.dataset.f;chips(root);render(root);return;}
-            const md=t.closest('.ps-mods .sh-mod');if(md){PF.m=+md.dataset.m;chips(root);render(root);return;}
-            if(t.closest('.ps-reset')){PF.f='all';PF.q='';PF.l.clear();PF.m=-1;root.querySelector('.ps-q').value='';chips(root);render(root);return;}
+            const tb=t.closest('.ps-fmt .sh-tab');if(tb){PF.f=tb.dataset.f;chips(root);render(root);psTop(root);return;}
+            const md=t.closest('.ps-mods .sh-mod');if(md){PF.m=+md.dataset.m;chips(root);render(root);psTop(root);return;}
+            if(t.closest('.ps-reset')){PF.f='all';PF.q='';PF.l.clear();PF.m=-1;root.querySelector('.ps-q').value='';chips(root);render(root);psTop(root);return;}
             const bk=t.closest('.ps-card [data-psbook]');if(bk){e.stopPropagation();dlgOpen(root,+bk.closest('.ps-card').dataset.i,bk.dataset.psbook);return;}
             const cd=t.closest('.ps-card');if(cd&&!t.closest('button')){dlgOpen(root,+cd.dataset.i,'trial');return;}
             if(!B)return;

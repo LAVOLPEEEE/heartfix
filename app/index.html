@@ -380,11 +380,15 @@ textarea.in{min-height:110px;resize:none;line-height:1.45}
 @media (max-width:1180px){.page{grid-template-columns:auto auto;gap:30px}.side{display:none}}
 @media (max-width:760px){.page{grid-template-columns:auto;padding:16px}.jump{display:none}}
 @media (max-width:520px){.page{display:block;padding:0}.phw{width:100vw!important;height:100dvh!important;transform:none!important;margin:0!important}.phw::before,.ph i{display:none}.ph{border:0;border-radius:0;padding:0;background:var(--paper)}.scr{border-radius:0}.notch,.home{display:none}.sbar{height:max(16px,env(safe-area-inset-top))}.sbar>*,.sbar .ic{display:none}.push{top:max(10px,env(safe-area-inset-top))}}
+.pbar{display:none}
+@media (max-width:1180px){.pbar{display:flex;position:fixed;left:16px;top:16px;z-index:5;align-items:center;gap:8px;padding:8px 13px;font-weight:800;font-size:14px;text-decoration:none;color:var(--ink)}.pbar small{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:10px;color:var(--gry)}}
+@media (max-width:520px){.pbar{position:relative;left:auto;top:auto;justify-content:space-between;height:40px;padding:0 14px;padding-top:env(safe-area-inset-top);box-sizing:content-box;background:var(--ink);color:var(--paper);font-size:13.5px}.pbar::before,.pbar::after{display:none}.pbar small{color:#BDBDB6}.phw{height:calc(100dvh - 40px - env(safe-area-inset-top))!important}.sbar{height:6px!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wob" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs></svg>
+<a class="pbar sk" href="../index.html">← на&nbsp;лендинг heartfix <small>прототип</small></a>
 <div class="page">
 <aside class="side">
 <a class="back sk" href="../index.html">← на&nbsp;лендинг</a>
@@ -652,7 +656,7 @@ P.me=()=>{const sw=(k,t,s)=>'<div class="sr"><span class="grow">'+t+(s?'<small>'
   b+='<h3 class="s">близкий человек</h3><div class="set"><div class="sr"><div class="av" style="width:36px;height:36px;background:#F4D35E">'+esc((S.friend||'+')[0])+'</div><span class="grow">'+(S.friend?esc(S.friend)+'<small>ставила деталь №03 · видит прогресс</small>':'Пригласить<small>он сможет поставить деталь №03</small>')+'</span>'+(S.friend?'<button class="sw" role="switch" aria-checked="'+!!S.set.friend+'" data-a="sw" data-k="friend"></button>':'')+'</div></div>';
   b+='<h3 class="s">данные</h3><div class="set">'+ln('toast','Экспорт дневника','PDF',' data-t="Дневник сохранён в PDF"')+ln('toast','Код-пароль на вход','выкл.',' data-t="В прототипе без пароля 🙂"')+ln('privacy','Конфиденциальность','')+'</div>';
   b+='<h3 class="s">помощь</h3><div class="set">'+ln('sos','Срочная помощь','SOS')+ln('toast','Написать в поддержку','',' data-t="Поддержка ответит в течение часа"')+ln('rules','Правила сборки','')+'</div>';
-  b+='<button class="btn sk sm" data-a="logout">Выйти</button><p class="mono muted" style="font-size:10px;text-align:center;margin:12px 0 0">heartfix 0.9 · учебный прототип</p>';
+  b+='<a class="btn pri sk sm" href="../index.html" style="text-decoration:none;color:#121212">← Вернуться на лендинг heartfix</a><button class="btn sk sm" data-a="logout">Выйти</button><p class="mono muted" style="font-size:10px;text-align:center;margin:12px 0 0">heartfix 0.9 · учебный прототип</p>';
   return {root:1,title:'Профиль',body:b};};
 P.notifs=()=>{S.newN=0;save();const ic={part:ICO.part,msg:ICO.msg,cal:ICO.cal,heart:ICO.heart};
   const b=S.notifs.length?'<div class="set" style="padding:0 12px">'+S.notifs.map(n=>'<button class="li" data-a="ngo" data-go="'+n.go+'"><div class="ico">'+(ic[n.k]||ICO.part)+'</div><div class="grow" style="min-width:0"><b>'+esc(n.h)+'</b><small style="white-space:normal">'+esc(n.x)+'</small></div><div class="tm">'+esc(n.t)+'</div></button>').join('')+'</div>':'<p class="b muted">Пока тихо.</p>';

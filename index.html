@@ -69,7 +69,7 @@ function hfCrack(ctx){
 }
 (function(){
   var L=document.getElementById('hf-loader');if(!L)return;
-  var de=document.documentElement;de.classList.add('ld-lock');
+  var de=document.documentElement;de.classList.add('ld-lock');window.hfWarming=true;
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var MIN=rm?500:9200,t0=Date.now(),ready=false,fit=L.querySelector('.ld-fit');
   function scale(){var k=Math.min(1,(window.innerWidth-32)/640,(window.innerHeight-60)/650);fit.style.setProperty('--k',Math.max(.4,k).toFixed(3));}
@@ -79,7 +79,7 @@ function hfCrack(ctx){
   function unlock(){if(ctx&&ctx.state!=='running')ctx.resume().catch(function(){});}
   ['pointerdown','touchstart','keydown'].forEach(function(ev){window.addEventListener(ev,unlock,{passive:true});});
   L.querySelector('.ld-hl').addEventListener('animationstart',function(){if(ctx&&ctx.state==='running'&&!rm){try{hfCrack(ctx);}catch(e){}}});
-  function fin(){if(L.classList.contains('done'))return;L.classList.add('done');de.classList.remove('ld-lock');window.removeEventListener('resize',scale);setTimeout(function(){if(L.parentNode)L.parentNode.removeChild(L);},700);}
+  function fin(){if(L.classList.contains('done'))return;L.classList.add('done');window.hfWarming=false;window.hfWarmId=null;de.classList.remove('ld-lock');window.removeEventListener('resize',scale);setTimeout(function(){if(L.parentNode)L.parentNode.removeChild(L);},700);}
   function check(){if(!ready)return;var left=MIN-(Date.now()-t0);if(left<=0)fin();else setTimeout(fin,left);}
   window.addEventListener('load',function(){var f=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();f.then(function(){ready=true;check();});});
   setTimeout(function(){if(!ready)L.classList.add('slow');},MIN);
@@ -446,7 +446,7 @@ function hfCrack(ctx){
 <p class="hfa-p">Приложение ведёт тебя все 26&nbsp;дней: напоминает поставить деталь, хранит твои записи и&nbsp;соединяет с&nbsp;психологом. Подключается по&nbsp;коду из&nbsp;коробки.</p>
 <ul class="hfa-f"><li><b>напомнит</b><span>пуш каждый день: какую деталь ставить и что сделать</span></li><li><b>отметит</b><span>галочка «поставила» и шкала «как я сегодня» — всё в одном месте</span></li><li><b>свяжет</b><span>чат с психологом и запись на созвон в два касания</span></li><li><b>подстрахует</b><span>кнопка срочной помощи всегда на главном экране</span></li></ul>
 <div class="hfa-dl">
-<div class="hfa-qr"><img src="img/qr-app.svg" alt="QR-код для скачивания приложения heartfix" width="116" height="116"><span>наведи камеру</span></div>
+<div class="hfa-qr"><img src="img/qr-app.svg" alt="QR-код на сайт heartfix" width="116" height="116"><span>наведи камеру</span></div>
 <div class="hfa-btns">
 <a href="#" class="sk hfa-st" data-app style="font-size:14px;padding:9px 14px 9px 12px;gap:9px"><svg class="bg" aria-hidden="true"><rect class="shd" x="6" y="7" width="100%" height="100%" fill="url(#hatchB)"/><rect x="0" y="0" width="100%" height="100%" fill="#FBFBF8" stroke="#121212" stroke-width="2.2" filter="url(#wobB)"/><rect x="-2" y="2" width="100%" height="100%" fill="none" stroke="#121212" stroke-width="1" opacity=".45" filter="url(#wobC)"/></svg><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M13.6 10.6c0-2 1.6-2.9 1.7-3-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7C5.4 6 4 6.8 3.3 8.1c-1.4 2.5-.4 6.1 1 8.1.7 1 1.5 2 2.5 2s1.4-.6 2.5-.6 1.5.6 2.5.6 1.7-1 2.4-2c.7-1.1 1-2.2 1-2.3-.1 0-2-.8-2.1-3.3zM11.7 4.6c.5-.7.9-1.6.8-2.6-.8 0-1.8.5-2.4 1.2-.5.6-1 1.6-.8 2.5.9.1 1.8-.4 2.4-1.1z" fill="#121212"/></svg><span><small>скачать в</small>App Store</span></a>
 <a href="#" class="sk hfa-st" data-app style="font-size:14px;padding:9px 14px 9px 12px;gap:9px"><svg class="bg" aria-hidden="true"><rect class="shd" x="6" y="7" width="100%" height="100%" fill="url(#hatchB)"/><rect x="0" y="0" width="100%" height="100%" fill="#FBFBF8" stroke="#121212" stroke-width="2.2" filter="url(#wobB)"/><rect x="-2" y="2" width="100%" height="100%" fill="none" stroke="#121212" stroke-width="1" opacity=".45" filter="url(#wobC)"/></svg><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3.5 2.5 L11 10 L3.5 17.5 Z" fill="#A9C7F1" stroke="#121212" stroke-width="1.5" stroke-linejoin="round"/><path d="M11 10 L14 7 L17 8.8 Q18 10 17 11.2 L14 13 Z" fill="#F4D35E" stroke="#121212" stroke-width="1.5" stroke-linejoin="round"/></svg><span><small>доступно в</small>Google Play</span></a>
