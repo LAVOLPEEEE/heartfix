@@ -2127,3 +2127,20 @@ html.hf-lite #ch-x1 .ab-row{overflow-x:auto;scrollbar-width:none}
 .hfa-tx>*{will-change:transform,opacity}
 @media (max-width:899px){.hfa-ph{transform:rotateY(-12deg) rotateX(6deg)}}
 @media (prefers-reduced-motion:reduce){.hfa-ph{transform:none!important}}
+
+/* ch-10: put the decision off honestly — save the box or get a reminder in a week */
+.c10-later{margin-top:14px;padding:12px 14px;border:1.5px dashed #121212;background:#FBFBF8}
+.c10-lhd{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#4C4C47}
+.c10-lbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.c10-lbtns button,.c10-remok{padding:8px 12px;border:1.5px solid #121212;background:#FBFBF8;box-shadow:3px 3px 0 #121212;font:inherit;font-weight:700;font-size:14px;color:#121212;cursor:pointer;transition:translate .15s,box-shadow .15s,background .2s}
+.c10-lbtns button:hover,.c10-remok:hover{background:#A9C7F1}
+.c10-lbtns button:active,.c10-remok:active{translate:2px 2px;box-shadow:1px 1px 0 #121212}
+.c10-lbtns button:focus-visible,.c10-remok:focus-visible{outline:3px solid #2B6BF0;outline-offset:2px}
+.c10-rem[aria-expanded="true"]{background:#A9C7F1}
+.c10-remf{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
+.c10-remf[hidden]{display:none}
+.c10-remf .c10-f{flex:1;min-width:0}
+.c10-remf .c10-f input{width:100%;box-sizing:border-box}
+.c10-lmsg{margin:8px 0 0;font-size:13.5px;line-height:1.4;color:#121212}
+.c10-lmsg:empty{display:none}
+.c10-lmsg button{border:0;background:none;padding:0;font:inherit;color:#2B6BF0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}

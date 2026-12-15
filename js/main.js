@@ -311,14 +311,14 @@ class Component extends DCLogic {
     const skPaper=(x,w,h,bg,step)=>{x.fillStyle=bg||'#FBFBF8';x.fillRect(0,0,w,h);x.fillStyle='rgba(18,18,18,0.13)';const s=step||24;for(let yy=s/2;yy<h;yy+=s)for(let xx=s/2;xx<w;xx+=s){x.beginPath();x.arc(xx,yy,1.6,0,7);x.fill();}};
     const skWord=(x,txt,X,Y,fs,sh)=>{x.font='900 '+fs+'px '+RUB;x.fillStyle='#A9C7F1';x.fillText(txt,X+sh,Y+sh);x.fillStyle=INKC;x.fillText(txt,X,Y);const wd=x.measureText(txt).width;x.font='700 '+Math.round(fs*0.22)+'px '+RUB;x.fillText('®',X+wd+fs*0.05,Y-fs*0.52);};
     const skCenter=(x,txt,font,w,h,fill)=>{x.font=font;x.fillStyle=fill||INKC;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,h/2+2);x.textAlign='left';x.textBaseline='alphabetic';};
-    const HIMG=new Image();HIMG.src='img/heart-whole.webp';const SKT=[];
+    const HIMG=new Image();HIMG.src='img/heart-whole.webp';const HDOOR=new Image();HDOOR.src='img/heart-door.webp';const SKT=[];
     const skTex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const t=new T.CanvasTexture(c);t.anisotropy=8;const run=()=>{skSd=11+w+h;const x=c.getContext('2d');x.clearRect(0,0,w,h);draw(x,w,h);t.needsUpdate=true;};run();SKT.push(run);return t;};
-    HIMG.onload=()=>SKT.forEach(f=>f());
+    HIMG.onload=()=>SKT.forEach(f=>f());HDOOR.onload=()=>SKT.forEach(f=>f());
     const heartSil=(x,X,Y,Wd,Hd,fill,u)=>{if(!HIMG.complete||!HIMG.naturalWidth)return;const c=document.createElement('canvas');c.width=Math.round(Wd);c.height=Math.round(Hd);const q=c.getContext('2d');q.drawImage(HIMG,0,0,c.width,c.height);q.globalCompositeOperation='source-in';q.fillStyle=INKC;q.fillRect(0,0,c.width,c.height);
       const f=document.createElement('canvas');f.width=c.width;f.height=c.height;const g=f.getContext('2d');g.drawImage(HIMG,0,0,c.width,c.height);g.globalCompositeOperation='source-in';g.fillStyle=fill;g.fillRect(0,0,c.width,c.height);
       const hh=document.createElement('canvas');hh.width=c.width;hh.height=c.height;const k=hh.getContext('2d');k.strokeStyle='rgba(18,18,18,0.5)';k.lineWidth=2.4*u;k.beginPath();for(let i=-c.height;i<c.width;i+=11*u){k.moveTo(i,c.height);k.lineTo(i+c.height,0);}k.stroke();k.globalCompositeOperation='destination-in';k.drawImage(HIMG,0,0,c.width,c.height);
       const r=5*u;for(let a=0;a<16;a++)x.drawImage(c,X+Math.cos(a/16*Math.PI*2)*r,Y+Math.sin(a/16*Math.PI*2)*r);x.drawImage(f,X,Y);x.save();x.beginPath();x.rect(X+Wd*0.52,Y,Wd*0.5,Hd);x.clip();x.drawImage(hh,X,Y);x.restore();};
-    const heartImg=(x,cx,by,hgt,u)=>{if(!HIMG.complete||!HIMG.naturalWidth)return;const wd=hgt*HIMG.naturalWidth/HIMG.naturalHeight;x.save();x.beginPath();x.ellipse(cx,by,wd*0.42,hgt*0.05,0,0,7);x.clip();skHatch(x,cx-wd*0.5,by-hgt*0.06,wd,hgt*0.12,10*u,2.2*u);x.restore();x.drawImage(HIMG,cx-wd/2,by-hgt*0.97,wd,hgt);};
+    const heartImg=(x,cx,by,hgt,u,IM)=>{IM=IM||HIMG;if(!IM.complete||!IM.naturalWidth)return;const wd=hgt*IM.naturalWidth/IM.naturalHeight;x.save();x.beginPath();x.ellipse(cx,by,wd*0.42,hgt*0.05,0,0,7);x.clip();skHatch(x,cx-wd*0.5,by-hgt*0.06,wd,hgt*0.12,10*u,2.2*u);x.restore();x.drawImage(IM,cx-wd/2,by-hgt*0.97,wd,hgt);};
     /* front */
     label(skTex(2048,516,(x,w,h)=>{skPaper(x,w,h);skWord(x,'heartfix',70,250,210,10);x.fillStyle=INKC;x.font='500 44px '+MONO;x.fillText('HF-01',w-230,96);skCirc(x,w-140,250,64,'#A9C7F1',2);x.font='800 66px '+RUB;x.fillStyle=INKC;x.textAlign='center';x.textBaseline='middle';x.fillText('26',w-140,254);x.textAlign='left';x.textBaseline='alphabetic';
       skPlaque(x,64,338,w-150,110,'#A9C7F1',2);x.fillStyle=INKC;x.font='500 46px '+MONO;x.fillText('ремкомплект для разбитого сердца · 16 + 10 деталей',104,408);skRect(x,8,8,w-16,h-16,{lw:9,amp:3,ghost:false});}),BW-0.02,BH-0.02,BX,[0,BH/2,BD/2+0.002]);
@@ -337,7 +337,7 @@ class Component extends DCLogic {
     label(skTex(2048,1376,(x,w,h)=>{skPaper(x,w,h);skWord(x,'heartfix',110,360,300,14);x.fillStyle=INKC;x.font='500 52px '+MONO;x.fillText('HF-01 · ремкомплект для разбитого сердца',118,470);
       skPlaque(x,110,620,800,250,'#A9C7F1',2);x.fillStyle=INKC;x.font='900 96px '+RUB;x.fillText('ХРУПКОЕ',160,740);x.font='500 46px '+MONO;x.fillText('открывать бережно ↑',164,820);
       skPlaque(x,110,960,620,120,'#FBFBF8',2);x.fillStyle=INKC;x.font='500 42px '+MONO;x.fillText('1 деталь = 1 день',150,1036);
-      heartImg(x,1560,1230,980,2);skRect(x,10,10,w-20,h-20,{lw:10,amp:3,ghost:false});}),LW-0.04,LD-0.04,lidIn,[0,LS+0.002,0],[-Math.PI/2,0,0]);
+      heartImg(x,1660,1250,770,2,HDOOR);skRect(x,10,10,w-20,h-20,{lw:10,amp:3,ghost:false});}),LW-0.04,LD-0.04,lidIn,[0,LS+0.002,0],[-Math.PI/2,0,0]);
     /* lid skirts: one centred line on each side */
     const skirt=(wpx,txt)=>skTex(wpx,166,(x,w,h)=>{skPaper(x,w,h,'#FBFBF8',20);{let fs=60;x.font='500 '+fs+'px '+MONO;while(x.measureText(txt).width>w-90&&fs>30){fs-=2;x.font='500 '+fs+'px '+MONO;}skCenter(x,txt,'500 '+fs+'px '+MONO,w,h);}skRect(x,6,6,w-12,h-12,{lw:7,amp:2,ghost:false});});
     label(skirt(2048,'heartfix® HF-01 · по одной детали в день · инструкция внутри'),LW-0.02,LS-0.02,lidIn,[0,LS/2,LD/2+0.002]);
@@ -1421,6 +1421,21 @@ class Component extends DCLogic {
       sec.querySelector('.c10-go').addEventListener('click',()=>{let ok=true;['name','tel'].forEach(n=>{const el=f[n];const bad=n==='tel'?el.value.replace(/\D/g,'').length<10:!el.value.trim();el.classList.toggle('bad',bad);if(bad)ok=false;});
         if(!ok){const b=f.querySelector('.bad');if(b)b.focus();return;}const no=sec.querySelector('.c10-no');if(no)no.textContent=String(1000+Math.floor(Math.random()*9000));sec.classList.add('ok');if(window.hfCart)window.hfCart.clear();});
       sec.querySelector('.c10-add').addEventListener('click',()=>{const who=f.who.value,two=f.two.checked,m1=+(f.m1.value||0),m2=two?+(f.m2&&f.m2.value||-1):-1;let p=OBASE+MPR[m1];let sub='база + модуль '+OBJS[m1].mod;if(m2>=0&&m2!==m1){p+=Math.round(MPR[m2]*0.8/10)*10;sub+=' + '+OBJS[m2].mod;}if(who==='gift'&&f.wrap.checked){p+=OWRAP;sub+=' · подарочная упаковка';}if(window.hfCart)window.hfCart.add({id:'set:'+m1+':'+m2+':'+who,n:'Набор heartfix HF-01'+(who==='gift'?' в подарок':''),s:sub,p});});
+      /* put the decision off: the box is kept on this device; a reminder date is set a week ahead */
+      {const KEY='hf-box-later',lm=sec.querySelector('.c10-lmsg'),rf=sec.querySelector('.c10-remf'),rb=sec.querySelector('.c10-rem'),em=sec.querySelector('input[name=remail]');
+        const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];const fd=(t)=>{const d=new Date(t);return d.getDate()+' '+MON[d.getMonth()];};
+        const snap=()=>({who:f.who.value,to:f.to.value,wrap:f.wrap.checked,m1:f.m1.value,two:f.two.checked,m2:f.m2&&f.m2.value||'',del:f.del.value,at:Date.now()});
+        const put=(o)=>{try{localStorage.setItem(KEY,JSON.stringify(o));return true;}catch(e){return false;}};
+        const say=(html)=>{if(lm)lm.innerHTML=html;};
+        const clearB=()=>{try{localStorage.removeItem(KEY);}catch(e){}say('Сохранённая коробка убрана.');};
+        lm&&lm.addEventListener('click',(ev)=>{if(ev.target.closest('.c10-lclr'))clearB();});
+        try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){const set=(n,v)=>{const r=f.querySelector('input[name='+n+'][value="'+v+'"]');if(r)r.checked=true;};set('who',o.who);f.to.value=o.to||'';f.wrap.checked=!!o.wrap;set('m1',o.m1);f.two.checked=!!o.two;if(o.m2!=='')set('m2',o.m2);set('del',o.del);c10calc(sec);
+          say('С возвращением! Это твоя коробка, сохранённая '+fd(o.at)+(o.remind?' (напоминание на '+fd(o.remind)+')':'')+'. <button type="button" class="c10-lclr">Убрать</button>');}}catch(e){}
+        sec.querySelector('.c10-save').addEventListener('click',()=>{const o=snap();say(put(o)?'Коробка сохранена на этом устройстве. Вернёшься — соберём с того же места. <button type="button" class="c10-lclr">Убрать</button>':'Не получилось сохранить: браузер не даёт. Можно просто вернуться к главе 10 позже.');});
+        rb.addEventListener('click',()=>{const on=rf.hidden;rf.hidden=!on;rb.setAttribute('aria-expanded',on);if(on)setTimeout(()=>em.focus(),30);});
+        sec.querySelector('.c10-remok').addEventListener('click',()=>{const v=em.value.trim();const bad=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);em.classList.toggle('bad',bad);if(bad){em.focus();say('Проверь почту — кажется, в ней опечатка.');return;}
+          const o=snap();o.remind=Date.now()+7*864e5;put(o);rf.hidden=true;rb.setAttribute('aria-expanded','false');say('Готово: напомним '+fd(o.remind)+' на '+v.replace(/[<>&"]/g,'')+', а коробку сохранили. Это учебный проект — письмо не придёт. <button type="button" class="c10-lclr">Отменить</button>');});
+        em.addEventListener('keydown',(ev)=>{if(ev.key==='Enter'){ev.preventDefault();sec.querySelector('.c10-remok').click();}});}
       /* every buy/gift button on the page leads here and presets the order */
       document.addEventListener('click',(ev)=>{const a=ev.target.closest('a[href="#ch-10"]');if(!a)return;const g=a.hasAttribute('data-gift');const w=f.querySelector('input[name=who][value="'+(g?'gift':'me')+'"]');if(w)w.checked=true;const s2=this.state||{};if(s2.sel!=null){const r=f.querySelector('input[name=m1][value="'+s2.sel+'"]');if(r)r.checked=true;}c10calc(sec);});};
     /* chapter «Отзывы»: museum hall with six repaired hearts on pedestals; the camera walks along them */
