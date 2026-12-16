@@ -825,7 +825,7 @@ header>div>a.sk .ar{display:none}
 .hf-burger i{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor;transition:box-shadow .2s,transform .2s}
 html.hf-menu .hf-burger i{box-shadow:none;transform:rotate(45deg)}
 html.hf-menu .hf-burger i::after{content:'';display:block;width:18px;height:2px;background:currentColor;transform:rotate(-90deg)}
-.hf-mnav{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:56px;bottom:0;z-index:39;background:#121212;color:#FBFBF8;padding:12px 20px 28px;overflow:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.hf-mnav{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:56px;bottom:0;z-index:47;background:#121212;color:#FBFBF8;padding:12px 20px 28px;overflow:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility 0s .25s}
 html.hf-menu .hf-mnav{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .25s}
 html.hf-menu{overflow:hidden}
 .hf-mnav a{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid rgba(251,251,248,.16);color:#FBFBF8;text-decoration:none;font-family:'Rubik',sans-serif;font-weight:800;font-size:24px;letter-spacing:-0.02em}

@@ -383,6 +383,16 @@ textarea.in{min-height:110px;resize:none;line-height:1.45}
 .pbar{display:none}
 @media (max-width:1180px){.pbar{display:flex;position:fixed;left:16px;top:16px;z-index:5;align-items:center;gap:8px;padding:8px 13px;font-weight:800;font-size:14px;text-decoration:none;color:var(--ink)}.pbar small{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:10px;color:var(--gry)}}
 @media (max-width:520px){.pbar{position:relative;left:auto;top:auto;justify-content:space-between;height:40px;padding:0 14px;padding-top:env(safe-area-inset-top);box-sizing:content-box;background:var(--ink);color:var(--paper);font-size:13.5px}.pbar::before,.pbar::after{display:none}.pbar small{color:#BDBDB6}.phw{height:calc(100dvh - 40px - env(safe-area-inset-top))!important}.sbar{height:6px!important}}
+
+.jtog,.jx{display:none}
+@media (max-width:760px){
+.jtog{display:flex;position:fixed;right:16px;top:16px;z-index:6;align-items:center;gap:7px;padding:8px 13px;font-family:inherit;font-weight:800;font-size:14px;color:var(--ink);background:#A9C7F1;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+html.jopen .jump{display:grid;position:fixed;inset:0;z-index:60;max-height:none;align-content:start;background:#FBFBF8;padding:64px 18px 28px;overflow:auto;grid-template-columns:1fr 1fr;gap:9px}
+html.jopen .jump h3{grid-column:1/-1;margin-top:10px}
+html.jopen .jx{display:flex;position:fixed;right:14px;top:14px;z-index:61;width:42px;height:42px;align-items:center;justify-content:center;border:2px solid var(--ink);background:#FBFBF8;box-shadow:3px 3px 0 var(--ink);font-size:20px;cursor:pointer;color:var(--ink)}
+html.jopen .jump::before{content:'Сценарии прототипа';position:fixed;left:18px;top:22px;font-weight:900;font-size:22px;letter-spacing:-.02em}
+}
+@media (max-width:520px){.jtog{top:calc(env(safe-area-inset-top) + 5px);right:8px;padding:5px 10px;font-size:12.5px;box-shadow:none;border-width:1.5px}html.jopen .jump{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -421,6 +431,8 @@ textarea.in{min-height:110px;resize:none;line-height:1.45}
 <button class="push" id="push"></button>
 <div class="home"></div>
 </div></div></div>
+<button type="button" class="jtog" id="jtog" aria-controls="jump" aria-expanded="false">☰ сценарии</button>
+<button type="button" class="jx" id="jx" aria-label="Закрыть сценарии">✕</button>
 <aside class="jump" id="jump">
 <h3>экраны</h3>
 <button class="jb sk" data-j="onb">Первый запуск <small>код, модуль</small></button>
@@ -688,8 +700,11 @@ const jump=j=>{lock(false);sos(false);unsheet();call(false);$('#dlg').classList.
   const root={part:'today',chat:'psy',book:'psy',notifs:'today',entry:'journal'}[j]||'today';stack=[{v:root}];
   if(j==='part')stack.push({v:'part',p:{d:S.day}});else stack.push({v:j});dir='r';render();};
 /* ---------- events ---------- */
+const jset=o=>{document.documentElement.classList.toggle('jopen',o);const t=document.getElementById('jtog');if(t)t.setAttribute('aria-expanded',o?'true':'false');};
+document.getElementById('jtog').addEventListener('click',()=>jset(true));document.getElementById('jx').addEventListener('click',()=>jset(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')jset(false);});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-tab],[data-j]');if(!b)return;
-  if(b.dataset.j){jump(b.dataset.j);return;}
+  if(b.dataset.j){jset(false);jump(b.dataset.j);return;}
   if(b.dataset.tab){if(stack[0].v===b.dataset.tab&&stack.length===1)view.scrollTo({top:0,behavior:'smooth'});else tab(b.dataset.tab);return;}
   const a=b.dataset.a,d=+b.dataset.d||0;
   switch(a){
